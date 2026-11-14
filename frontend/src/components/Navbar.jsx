@@ -118,10 +118,6 @@ const Navbar = ({ sendNotesToHome }) => {
     }
   }
 
-
-
-
-
   return (
     <header className="bg-base-300 border-b border-base-content/10">
       <div className="mx-auto max-w-6xl p-4">
@@ -134,10 +130,10 @@ const Navbar = ({ sendNotesToHome }) => {
           </button>
           <button className="items-center btn btn-ghost" onClick={downloadAllImagesFromPage}>
             <CpuIcon className="size-5" />
-            Download Images
+            Load Jots2
           </button>    
           <div className="flex items-center gap-4">          
-          <Link to={"/create"} className="btn btn-primary">
+          <Link to={"/create"} className="btn btn-primary text-purple-900">
             <PlusIcon className="size-5" />
             New Jot
           </Link>

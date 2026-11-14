@@ -4,6 +4,7 @@ import { ArrowLeftIcon, PlusIcon } from "lucide-react"
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-hot-toast";
 import api from "../lib/axios";
+import NoteImage from '../components/NoteImage';
 
 const CreatePage = (notes) => {
   const [title, setTitle] = useState("");
@@ -30,31 +31,31 @@ const CreatePage = (notes) => {
         content,
         imageName
       });
-      toast.success("Note created successfully");
+      toast.success("Jot created successfully");
       console.log(notes)
       // imageName=notes.length+1
       // console.log("in:" + imageName)
       navigate("/");
       
     } catch (error) {
-      console.error("Error creating note", error);
+      console.error("Error creating Jot", error);
       
       if (error.response){
         if (error.response && error.response?.status === 429) {
-        toast.error("Slow down!! You're creating notes too fast", {
+        toast.error("Slow down!! You're creating jots too fast", {
             duration:4000,
             icon: "💀"
         })
         } else if (error.response && error.response?.status === 500) {
-        toast.error("Internal Server Error - Note may be missing content", {
+        toast.error("Internal Server Error - Jot may be missing content", {
             duration:4000,
             icon: "☠️"
         })
         } else {
-          toast.error("Failed to create note");
+          toast.error("Failed to create jot");
         }
       } else {        
-        toast.error("Slow down! You're creating notes too fast", {
+        toast.error("Slow down! You're creating jots too fast", {
             duration:4000,
             icon: "💀"
         })
@@ -105,17 +106,21 @@ const CreatePage = (notes) => {
               <div className="form-control mb-4">
                 <label className="label">
                   <span className="label-text">Image</span>
-                </label>
-                  <textarea
-                    placeholder="Jot Image Name (optional, e.g. 1)"                    
-                    className="textarea textarea-bordered h-32"
-                    value={imageName}
-                    onChange={(e) => setImageName(e.target.value)}
-                  />
+                </label>                                    
+                <input
+                  type="text"
+                  placeholder='Jot image'
+                  className="img input-bordered text-center img card bg-base-100 hover:shadow-lg transition-all duration-200
+                border-t-8 border-solid border-[#6f00ff] "
+                  value={imageName}
+                  onChange={(e) => setImageName(e.target.value)}
+                />
+                <div className="bg-base-100 hover:shadow-lg transition-all duration-200
+                border-b-4 border-solid border-[#ffd001]">{imageName && NoteImage(imageName)}</div>
               </div>
 
               <div className="card-actions justify-end">
-                <button type="submit" className="btn btn-primary" disabled={loading}>
+                <button type="submit" className="btn btn-primary text-purple-900" disabled={loading}>
                   <PlusIcon className="size-5" />
                   { loading ? "Creating..." : "Create Jot" }
                 </button>

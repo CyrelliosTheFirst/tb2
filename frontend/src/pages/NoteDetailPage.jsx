@@ -7,6 +7,7 @@ import { ArrowLeftIcon, Trash2Icon } from 'lucide-react';
 
 import toast from 'react-hot-toast';
 import api from "../lib/axios";
+import NoteImage from '../components/NoteImage';
 
 const NoteDetailPage = () => {
   const [note, setNote ] = useState(null);
@@ -26,8 +27,8 @@ const NoteDetailPage = () => {
         const res = await api.get(`/notes/${id}`);
         setNote(res.data);        
       } catch (error) {
-        console.log("Error fetching note:", error);
-        toast.error("Failed to fetch the note");
+        console.log("Error fetching jot:", error);
+        toast.error("Failed to fetch the jot");
       } finally {
         setLoading(false);
       }
@@ -39,11 +40,11 @@ const NoteDetailPage = () => {
   console.log({note});
 
   const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this note?")) return;
+    if (!window.confirm("Are you sure you want to delete this jot?")) return;
 
     try {
       await api.delete(`/notes/${id}`);
-      toast.success("Note deleted successfully");
+      toast.success("Jot deleted successfully");
       navigate("/");
     } catch (error) {
       console.log("Error deleting note:", error);
@@ -60,32 +61,26 @@ const NoteDetailPage = () => {
     setSaving(true);
     try {
       await api.put(`/notes/${id}`, note);
-      toast.success("Note updated successfully");
-      navigate(`/note/${id}`, note);
+      toast.success("Jot updated successfully");
+      // navigate(`/note/${id}`, note);
+      navigate("/");
     } catch (error) {
       if (error.response){
         if (error.response && error.response?.status === 429) {
-          toast.error("Slow down!! You're updating notes too fast", {
+          toast.error("Slow down!! You're updating jots too fast", {
               duration:4000,
               icon: "💀"
           })
         }
       }
       else {
-        console.log("Error updating note:", error);
-        toast.error("Failed to update the note");
+        console.log("Error updating jot:", error);
+        toast.error("Failed to update the jot");
       }
     } finally {
-      setSaving(false);
+      setSaving(false);      
     }
   }
-
-  const ImageComponent3 = (imageName) => {  
-    const imagePath = `/images/downloaded_image_${imageName}.jpg`;
-    return (    
-      <img src={imagePath} alt={`Dynamic image: ${imageName}`} />
-    );
-  }  
 
   if (loading) {
     return (
@@ -113,45 +108,42 @@ const NoteDetailPage = () => {
           <div className="card bg-base-100">
             <div className="card-body">
               <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text">Title</span>
-                </label>
+                <span className="label-text text-2xl text-center">Title</span>
                 <input
                   type="text"
                   placeholder='Jot title'
-                  className="input input-bordered"
+                  className="input input-bordered text-center text-xl text-white"
                   value={note.title}
                   onChange={(e) => setNote({...note, title: e.target.value })}
                 />                
               </div>
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Content</span>
-                </label>
+              <div className="form-control">                
+                <span className="label-text text-2xl text-center">Content</span>
                 <textarea
-                  className="textarea textarea-bordered h-32"
+                  className="textarea textarea-bordered h-16 text-xl text-center text-white"
                   placeholder="Write your jot here..."
                   value={note.content}
                   onChange={(e) => setNote({...note, content: e.target.value })}
                 />
               </div>
               <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text">Image</span>
-                </label>
-                {ImageComponent3(note.imageName)}                
+                <span className="label-text text-2xl text-center">Image</span>
                 <input
                   type="text"
-                  placeholder='Jot image'
-                  className="img input-bordered"
+                  placeholder='Jot image'                  
+                  className="img input-bordered text-xl text-center text-white card bg-base-100 hover:shadow-lg transition-all duration-200
+                border-t-8 border-solid border-[#6f00ff]"
                   value={note.imageName}
                   onChange={(e) => setNote({...note, imageName: e.target.value })}
                 />                
+                <div
+                  className="bg-base-100 hover:shadow-lg transition-all duration-200
+                border-b-4 border-solid border-[#ffd001]">{note.imageName && NoteImage(note.imageName)}</div>
               </div>
                           
 
-              <div className="card-actions justify-end">
-                <button className="btn btn-primary" disabled={saving} onClick={handleSave}>
+              <div className="card-actions justify-end self-center">
+                <button className="btn btn-primary text-purple-900" disabled={saving} onClick={handleSave}>
                   <PenSquareIcon className="size-4" />
                   {saving ? 
                   'Saving...' :

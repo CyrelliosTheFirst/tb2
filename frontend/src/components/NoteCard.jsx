@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { formatDate} from "../lib/utils";
 import { toast } from 'react-hot-toast';
 import api from '../lib/axios';
+import NoteImage from './NoteImage';
 
 /*
 import image1 from '/images/downloaded_image_1.jpg';
@@ -61,14 +62,6 @@ function ImageComponent2({ imageName }) {
     <img src={imagePath} alt={`Dynamic image: ${imageName}`} />
   );
 } */
-
-const ImageComponent3 = (imageName) => {  
-    const imagePath = `/images/downloaded_image_${imageName}.jpg`;
-  return (    
-    <img src={imagePath} alt={`Dynamic image: ${imageName}`} />
-  );
-}
-
 const NoteCard = ({ note, notes, setNotes }) => {
     const handleDelete = async (e, id) => {
         e.preventDefault(); // get rid of navigation behavior
@@ -90,10 +83,11 @@ const NoteCard = ({ note, notes, setNotes }) => {
             className="card bg-base-100 hover:shadow-lg transition-all duration-200
                 border-t-4 border-solid border-[#6f00ff]">
             <div className="card-body">                
-                {note.imageName && ImageComponent3(note.imageName)  }
-                <h3 className="card-title text-base-content">{note.title}</h3>
-                <p className="text-base-content/70 line-clamp-3">{note.content}</p>
-                <div className="card-actions justify-between items-center mt-4">
+                <div className="bg-base-100 hover:shadow-lg transition-all duration-200
+                border-b-4 border-solid border-[#ffd001]">{note.imageName && NoteImage(note.imageName)}</div>
+                <p className="text-2xl text-center text-base-content">{note.title}</p>
+                <p className="text-center text-base-content/70 line-clamp-3">{note.content}</p>
+                <div className="card-actions text-center justify-between items-center mt-4">
                     <span className="text-sm text-base-content/60">
                         { formatDate(new Date(note.createdAt)) }
                     </span>
