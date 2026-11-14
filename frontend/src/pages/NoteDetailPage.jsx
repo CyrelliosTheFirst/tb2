@@ -12,6 +12,7 @@ const NoteDetailPage = () => {
   const [note, setNote ] = useState(null);
   const [loading, setLoading ] = useState(true);
   const [saving, setSaving ] = useState(false);
+  const [imageName, setImageName ] = useState(false);
 
   const navigate = useNavigate();
   
@@ -25,7 +26,7 @@ const NoteDetailPage = () => {
         const res = await api.get(`/notes/${id}`);
         setNote(res.data);        
       } catch (error) {
-        console.log("Error fetching note:", error);        
+        console.log("Error fetching note:", error);
         toast.error("Failed to fetch the note");
       } finally {
         setLoading(false);
@@ -79,6 +80,13 @@ const NoteDetailPage = () => {
     }
   }
 
+  const ImageComponent3 = (imageName) => {  
+    const imagePath = `/images/downloaded_image_${imageName}.jpg`;
+    return (    
+      <img src={imagePath} alt={`Dynamic image: ${imageName}`} />
+    );
+  }  
+
   if (loading) {
     return (
       <div className="min-h-screen bg-base-200 flex items-center justify-center">
@@ -127,12 +135,26 @@ const NoteDetailPage = () => {
                   onChange={(e) => setNote({...note, content: e.target.value })}
                 />
               </div>
+              <div className="form-control mb-4">
+                <label className="label">
+                  <span className="label-text">Image</span>
+                </label>
+                {ImageComponent3(note.imageName)}                
+                <input
+                  type="text"
+                  placeholder='Jot image'
+                  className="img input-bordered"
+                  value={note.imageName}
+                  onChange={(e) => setNote({...note, imageName: e.target.value })}
+                />                
+              </div>
+                          
 
               <div className="card-actions justify-end">
                 <button className="btn btn-primary" disabled={saving} onClick={handleSave}>
                   <PenSquareIcon className="size-4" />
                   {saving ? 
-                  'Saving...' :                  
+                  'Saving...' :
                   'Save Changes'
                   }
               </button>

@@ -5,31 +5,38 @@ import { Link, useNavigate } from "react-router";
 import { toast } from "react-hot-toast";
 import api from "../lib/axios";
 
-const CreatePage = () => {
+const CreatePage = (notes) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [imageName, setImageName] = useState("");
   const [loading, setLoading] = useState(false);
+  // const [notes, setNotes] = useState([]);
 
-  const navigate = useNavigate();
-
+  const navigate = useNavigate();  
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    /* if (!title.trim() || !content.trim()) {
+    /* 
+      if (!title.trim() || !content.trim()) {
       toast.error("All fields are required");
       return;
-    } */
+    } 
+    */
 
     setLoading(true);
-
     try{
       await api.post("/notes", {
         title,
-        content
+        content,
+        imageName
       });
       toast.success("Note created successfully");
+      console.log(notes)
+      // imageName=notes.length+1
+      // console.log("in:" + imageName)
       navigate("/");
-    } catch (error) {      
+      
+    } catch (error) {
       console.error("Error creating note", error);
       
       if (error.response){
@@ -54,9 +61,8 @@ const CreatePage = () => {
       }
       return
     } finally {
-      setLoading(false);
-    }
-
+      setLoading(false);      
+    }    
   }
 
   return <div className="min-h-screen bg-base-200">
@@ -96,19 +102,30 @@ const CreatePage = () => {
                   />
               </div>
 
+              <div className="form-control mb-4">
+                <label className="label">
+                  <span className="label-text">Image</span>
+                </label>
+                  <textarea
+                    placeholder="Jot Image Name (optional, e.g. 1)"                    
+                    className="textarea textarea-bordered h-32"
+                    value={imageName}
+                    onChange={(e) => setImageName(e.target.value)}
+                  />
+              </div>
+
               <div className="card-actions justify-end">
                 <button type="submit" className="btn btn-primary" disabled={loading}>
                   <PlusIcon className="size-5" />
-                  {loading ? "Creating..." : "Create Jot"}
+                  { loading ? "Creating..." : "Create Jot" }
                 </button>
               </div>
-
             </form>            
           </div>
         </div>
       </div>
     </div>
-  </div>  
+  </div>
 }
 
 export default CreatePage

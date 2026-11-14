@@ -10,7 +10,11 @@ const noteSchema = new mongoose.Schema({
     content: {
         type: String,
         required: true
-    },    
+    },
+    imageName: {
+        type: String,
+        required: false
+    },
 },
 { timestamps: true} // createdAt, updatedAt - auto for mongodb)
 );

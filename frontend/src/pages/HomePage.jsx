@@ -13,6 +13,10 @@ const HomePage = () => {
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const sendNotesLength = (notesLength) => {
+    /* 1. Send NotesLength to sibling page: CreatePage.jsx */
+  }
+
   useEffect(() => {
     const fetchNotes = async () => {
       try {
@@ -31,13 +35,12 @@ const HomePage = () => {
         setLoading(false);
       }
     }
-
     fetchNotes();
   },[])
 
   return (    
     <div className="min-h-screen">      
-      <Navbar />
+      <Navbar notes={notes} setNotes={setNotes} sendNotesToHome={sendNotesLength}/>
 
       {isRateLimited && <RateLimitedUI />}
 
@@ -48,9 +51,11 @@ const HomePage = () => {
 
         {notes.length > 0 && !isRateLimited && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {notes.map((note) => (
+            
+            {notes.map((note) => (               
               <NoteCard key={note._id} note={note} setNotes={setNotes} />
             ))}
+
           </div>
         )}
       </div>
