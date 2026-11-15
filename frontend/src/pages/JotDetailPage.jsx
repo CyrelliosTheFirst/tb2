@@ -7,10 +7,10 @@ import { ArrowLeftIcon, Trash2Icon } from 'lucide-react';
 
 import toast from 'react-hot-toast';
 import api from "../lib/axios";
-import NoteImage from '../components/NoteImage';
+import JotImage from '../components/JotImage';
 
-const NoteDetailPage = () => {
-  const [note, setNote ] = useState(null);
+const JotDetailPage = () => {
+  const [jot, setJot ] = useState(null);
   const [loading, setLoading ] = useState(true);
   const [saving, setSaving ] = useState(false);
   const [imageName, setImageName ] = useState(false);
@@ -22,10 +22,10 @@ const NoteDetailPage = () => {
   console.log({id});
 
   useEffect(() => {
-    const fetchNote = async() => {
+    const fetchJot = async() => {
       try {
-        const res = await api.get(`/notes/${id}`);
-        setNote(res.data);        
+        const res = await api.get(`/jots/${id}`);
+        setJot(res.data);        
       } catch (error) {
         console.log("Error fetching jot:", error);
         toast.error("Failed to fetch the jot");
@@ -34,35 +34,35 @@ const NoteDetailPage = () => {
       }
     }  
 
-    fetchNote();
+    fetchJot();
   }, [id]);
 
-  console.log({note});
+  console.log({jot});
 
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this jot?")) return;
 
     try {
-      await api.delete(`/notes/${id}`);
+      await api.delete(`/jots/${id}`);
       toast.success("Jot deleted successfully");
       navigate("/");
     } catch (error) {
-      console.log("Error deleting note:", error);
-      toast.error("Failed to delete the note");      
+      console.log("Error deleting jot:", error);
+      toast.error("Failed to delete the jot");      
     }
   }
 
   const handleSave = async () => {    
-    /* if (!note.title.trim() || !note.content.trim()) {
+    /* if (!jot.title.trim() || !jot.content.trim()) {
       toast.error("Title and content cannot be empty");
       return
     } */
         
     setSaving(true);
     try {
-      await api.put(`/notes/${id}`, note);
+      await api.put(`/jots/${id}`, jot);
       toast.success("Jot updated successfully");
-      // navigate(`/note/${id}`, note);
+      // navigate(`/jot/${id}`, jot);
       navigate("/");
     } catch (error) {
       if (error.response){
@@ -113,8 +113,8 @@ const NoteDetailPage = () => {
                   type="text"
                   placeholder='Jot title'
                   className="input input-bordered text-center text-xl text-white"
-                  value={note.title}
-                  onChange={(e) => setNote({...note, title: e.target.value })}
+                  value={jot.title}
+                  onChange={(e) => setJot({...jot, title: e.target.value })}
                 />                
               </div>
               <div className="form-control">                
@@ -122,8 +122,8 @@ const NoteDetailPage = () => {
                 <textarea
                   className="textarea textarea-bordered h-16 text-xl text-center text-white"
                   placeholder="Write your jot here..."
-                  value={note.content}
-                  onChange={(e) => setNote({...note, content: e.target.value })}
+                  value={jot.content}
+                  onChange={(e) => setJot({...jot, content: e.target.value })}
                 />
               </div>
               <div className="form-control mb-4">                
@@ -132,14 +132,14 @@ const NoteDetailPage = () => {
                   type="text"
                   placeholder='Jot Image'
                   className="input input-bordered text-center text-xl text-white"
-                  value={note.imageName}
-                  onChange={(e) => setNote({...note, imageName: e.target.value })}
+                  value={jot.imageName}
+                  onChange={(e) => setJot({...jot, imageName: e.target.value })}
                 />                
               </div>                                
                 <div
                   className="bg-base-100 hover:shadow-lg transition-all duration-200
                     border-b-4 border-solid border-[#ffd001]">
-                      {note.imageName && NoteImage(note.imageName)}</div>
+                      {jot.imageName && JotImage(jot.imageName)}</div>
               </div>
               
               <div className="card-actions justify-end self-center">
@@ -158,4 +158,4 @@ const NoteDetailPage = () => {
   )
 }
 
-export default NoteDetailPage
+export default JotDetailPage

@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import path from "path";
 
-import notesRoutes from "./routes/notesRoutes.js";
+import jotsRoutes from "./routes/jotsRoutes.js";
 import { connectDB } from "./config/db.js";
 import rateLimiter from "./middleware/rateLimiter.js";
 
@@ -41,7 +41,7 @@ app.use(rateLimiter);
     next();
 }) */
 
-app.use("/api/notes", notesRoutes)
+app.use("/api/jots", jotsRoutes)
 
 if (process.env.NODE_ENV === "production") {
     app.use(express.static(path.join(__dirname, "../frontend/dist")))

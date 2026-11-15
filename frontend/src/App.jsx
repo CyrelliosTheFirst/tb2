@@ -1,8 +1,10 @@
 import React from 'react'
 import { Routes, Route } from 'react-router'
+
 import HomePage from './pages/HomePage'
+import HomePage3 from './pages/HomePage3'
 import CreatePage from './pages/CreatePage'
-import NoteDetailPage from './pages/NoteDetailPage'
+import JotDetailPage from './pages/JotDetailPage'
 
 import './index.css'
 
@@ -14,7 +16,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/create" element={<CreatePage />} />
-          <Route path="/note/:id" element={<NoteDetailPage />} />
+          <Route path="/jot/:id" element={<JotDetailPage />} />
         </Routes>
       </div>
     </div>    

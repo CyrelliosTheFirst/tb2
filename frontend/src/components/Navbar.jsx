@@ -5,8 +5,8 @@ import axios from 'axios';
 import { useState } from "react";
 import api from "../lib/axios";
 
-const Navbar = ({ sendNotesToHome }) => {
-  const [notes, setNotes] = useState([]);
+const Navbar = ({ sendJotsToHome }) => {
+  const [jots, setJots] = useState([]);
 
   const loadJots = async (e) => {
     e.preventDefault();
@@ -94,7 +94,7 @@ const Navbar = ({ sendNotesToHome }) => {
     } catch (error) {
       console.error("Error loading jots:", error);
     }
-    console.log("notes.length: " + notes.length);
+    console.log("jots.length: " + jots.length);
   }
 
   // 1. Define the callback function in the parent

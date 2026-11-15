@@ -3,57 +3,58 @@ import api from "../lib/axios";
 import { useState } from "react";
 import { useEffect } from "react";
 import { toast } from 'react-hot-toast';
+
 import Navbar from '../components/Navbar'
 import RateLimitedUI from '../components/RateLimitedUI';
-import NoteCard from '../components/NoteCard';
-import NotesNotFound from '../components/NotesNotFound';
+import JotCard from '../components/JotCard';
+import JotsNotFound from '../components/JotsNotFound';
 
 const HomePage = () => {
   const [isRateLimited, setRateLimited] = useState(true);
-  const [notes, setNotes] = useState([]);
+  const [jots, setJots] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const sendNotesLength = (notesLength) => {
-    /* 1. Send NotesLength to sibling page: CreatePage.jsx */
+  const sendJotsLength = (jotsLength) => {
+    /* 1. Send JotsLength to sibling page: CreatePage.jsx */
   }
 
   useEffect(() => {
-    const fetchNotes = async () => {
+    const fetchJots = async () => {
       try {
-        const res = await api.get("/notes");        
+        const res = await api.get("/jots");        
         console.log(res.data);
-        setNotes(res.data);
+        setJots(res.data);
         setRateLimited(false);
       } catch (error) {
-          console.log("Error fetching notes:", error);
+          console.log("Error fetching jots:", error);
         if(error.response?.status == 429) {
           setRateLimited(true);
         } else {
-          toast.error("Failed to load notes");
+          toast.error("Failed to load jots");
         }
       } finally{
         setLoading(false);
       }
     }
-    fetchNotes();
+    fetchJots();
   },[])
 
   return (    
     <div className="min-h-screen">      
-      <Navbar notes={notes} setNotes={setNotes} sendNotesToHome={sendNotesLength}/>
+      <Navbar jots={jots} setJots={setJots} sendJotsToHome={sendJotsLength}/>
 
       {isRateLimited && <RateLimitedUI />}
 
       <div className="max-w-7xl mx-auto p-4 mt-6">
-        {loading && <div className="text-center text-primary py-10">Loading notes...</div>}
+        {loading && <div className="text-center text-primary py-10">Loading jots...</div>}
         
-        {notes.length === 0 && !isRateLimited && <NotesNotFound />}
+        {jots.length === 0 && !isRateLimited && <JotsNotFound />}
 
-        {notes.length > 0 && !isRateLimited && (
+        {jots.length > 0 && !isRateLimited && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
-            {notes.map((note) => (               
-              <NoteCard key={note._id} note={note} setNotes={setNotes} />
+            {jots.map((jot) => (               
+              <JotCard key={jot._id} jot={jot} setJots={setJots} />
             ))}
 
           </div>

@@ -2,21 +2,21 @@ import React from 'react'
 import { NotebookIcon } from 'lucide-react'
 import { Link } from 'react-router';
 
-const NotesNotFound = () => {
+const JotsNotFound = () => {
   return (
     <div className="flex flex-col items-center justify-center py-16 space-y-6 max-w-md mx-auto text-center">
         <div className="bg-primary/10 rounded-full p-8">
             <NotebookIcon className="szie-10 text-primary" />            
         </div>
-        <h3 className="text-2xl font-bold">No notes yet</h3>
+        <h3 className="text-2xl font-bold">No jots yet</h3>
         <p className="text-base-content/70">
             Having trouble establishing your intentions? Make your first jot to begin.
         </p>
-        <Link to="/create" className="btn btn-primary">
+        <Link to="/create" className="btn btn-primary text-white">
             Create your first Jot
         </Link>
     </div>    
   );
 };
 
-export default NotesNotFound
+export default JotsNotFound

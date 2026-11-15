@@ -4,14 +4,14 @@ import { ArrowLeftIcon, PlusIcon } from "lucide-react"
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-hot-toast";
 import api from "../lib/axios";
-import NoteImage from '../components/NoteImage';
+import JotImage from '../components/JotImage';
 
-const CreatePage = (notes) => {
+const CreatePage = (jots) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [imageName, setImageName] = useState("");
   const [loading, setLoading] = useState(false);
-  // const [notes, setNotes] = useState([]);
+  // const [jots, setJots] = useState([]);
 
   const navigate = useNavigate();  
   const handleSubmit = async (e) => {
@@ -26,14 +26,14 @@ const CreatePage = (notes) => {
 
     setLoading(true);
     try{
-      await api.post("/notes", {
+      await api.post("/jots", {
         title,
         content,
         imageName
       });
       toast.success("Jot created successfully");
-      console.log(notes)
-      // imageName=notes.length+1
+      console.log(jots)
+      // imageName=jots.length+1
       // console.log("in:" + imageName)
       navigate("/");
       
@@ -113,7 +113,7 @@ const CreatePage = (notes) => {
                 <div
                   className="bg-base-100 hover:shadow-lg transition-all duration-200
                     border-b-4 border-solid border-[#ffd001]">
-                      {imageName && NoteImage(imageName)}</div>
+                      {imageName && JotImage(imageName)}</div>
               </div>
 
 
