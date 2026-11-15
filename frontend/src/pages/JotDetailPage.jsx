@@ -149,13 +149,12 @@ const JotDetailPage = () => {
                   'Saving...' :
                   'Save Changes'
                   }
-              </button>
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
       </div>
     </div>
-  )
-}
+  </div>
+)}
 
 export default JotDetailPage

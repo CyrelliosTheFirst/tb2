@@ -116,13 +116,14 @@ const CreatePage = (jots) => {
                       {imageName && JotImage(imageName)}</div>
               </div>
 
-
-              <div className="card-actions justify-end">
-                <button type="submit" className="btn btn-primary text-purple-900" disabled={loading}>
-                  <PlusIcon className="size-5" />
-                  { loading ? "Creating..." : "Create Jot" }
-                </button>
-              </div>              
+              <div className="form-control mb-4">
+                <div className="card-actions justify-end self-center">
+                  <button type="submit" className="btn btn-primary text-white" disabled={loading}>
+                    <PlusIcon className="size-5" />
+                    { loading ? "Creating..." : "Create Jot" }
+                  </button>
+                </div>
+              </div>
             </form>            
           </div>
         </div>

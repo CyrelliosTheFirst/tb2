@@ -80,7 +80,7 @@ const JotCard = ({ jot, jots, setJots }) => {
     }
     
     return (        
-        <Link to={`/jots/${jot._id}`}                
+        <Link to={`/jot/${jot._id}`}                
             className="card bg-base-100 hover:shadow-lg transition-all duration-200
                 border-t-4 border-solid border-[#6f00ff]">
             <div className="card-body">                
