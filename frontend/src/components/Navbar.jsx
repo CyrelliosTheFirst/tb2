@@ -133,7 +133,7 @@ const Navbar = ({ sendNotesToHome }) => {
             Load Jots2
           </button>    
           <div className="flex items-center gap-4">          
-          <Link to={"/create"} className="btn btn-primary text-purple-900">
+          <Link to={"/create"} className="btn btn-primary text-white">
             <PlusIcon className="size-5" />
             New Jot
           </Link>

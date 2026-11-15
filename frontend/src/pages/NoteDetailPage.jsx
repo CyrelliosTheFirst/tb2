@@ -126,24 +126,24 @@ const NoteDetailPage = () => {
                   onChange={(e) => setNote({...note, content: e.target.value })}
                 />
               </div>
-              <div className="form-control mb-4">
+              <div className="form-control mb-4">                
                 <span className="label-text text-2xl text-center">Image</span>
                 <input
                   type="text"
-                  placeholder='Jot image'                  
-                  className="img input-bordered text-xl text-center text-white card bg-base-100 hover:shadow-lg transition-all duration-200
-                border-t-8 border-solid border-[#6f00ff]"
+                  placeholder='Jot Image'
+                  className="input input-bordered text-center text-xl text-white"
                   value={note.imageName}
                   onChange={(e) => setNote({...note, imageName: e.target.value })}
                 />                
+              </div>                                
                 <div
                   className="bg-base-100 hover:shadow-lg transition-all duration-200
-                border-b-4 border-solid border-[#ffd001]">{note.imageName && NoteImage(note.imageName)}</div>
+                    border-b-4 border-solid border-[#ffd001]">
+                      {note.imageName && NoteImage(note.imageName)}</div>
               </div>
-                          
-
+              
               <div className="card-actions justify-end self-center">
-                <button className="btn btn-primary text-purple-900" disabled={saving} onClick={handleSave}>
+                <button className="btn btn-primary text-white" disabled={saving} onClick={handleSave}>
                   <PenSquareIcon className="size-4" />
                   {saving ? 
                   'Saving...' :
@@ -151,9 +151,7 @@ const NoteDetailPage = () => {
                   }
               </button>
             </div>
-            </div>
           </div>
-
         </div>
       </div>
     </div>

@@ -76,15 +76,13 @@ const CreatePage = (notes) => {
         
         <div className="card bg-base-100">
           <div className="card-body">
-            <h2 className="card-title text-2xl mb-4">Create New Jot</h2>
+            <div className="mb-4 text-2xl text-center">Create New Jot</div>
             <form onSubmit={handleSubmit}>
               <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text">Title</span>
-                </label>
+                <span className="label-text text-center">Title</span>
                 <input
                   placeholder="Jot Title"
-                  className="input input-bordered"
+                  className="input input-bordered text-center"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   type="text"
@@ -92,39 +90,39 @@ const CreatePage = (notes) => {
               </div>
 
               <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text">Content</span>
-                </label>
+                  <span className="label-text text-2xl text-center">Content</span>
                   <textarea
                     placeholder="Write your jot here..."
-                    className="textarea textarea-bordered h-32"
+                    className="textarea textarea-bordered h-32 text-xl text-center"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                   />
               </div>
+              <div className="form-control mb-4 gap-2">
 
-              <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text">Image</span>
-                </label>                                    
+              <div className="form-control mb-4">                
+                <span className="label-text text-2xl text-center">Image</span>
                 <input
                   type="text"
-                  placeholder='Jot image'
-                  className="img input-bordered text-center img card bg-base-100 hover:shadow-lg transition-all duration-200
-                border-t-8 border-solid border-[#6f00ff] "
+                  placeholder='Jot Image'
+                  className="input input-bordered mb-4 text-center text-xl text-white"
                   value={imageName}
                   onChange={(e) => setImageName(e.target.value)}
-                />
-                <div className="bg-base-100 hover:shadow-lg transition-all duration-200
-                border-b-4 border-solid border-[#ffd001]">{imageName && NoteImage(imageName)}</div>
+                />                
+              </div>                                
+                <div
+                  className="bg-base-100 hover:shadow-lg transition-all duration-200
+                    border-b-4 border-solid border-[#ffd001]">
+                      {imageName && NoteImage(imageName)}</div>
               </div>
+
 
               <div className="card-actions justify-end">
                 <button type="submit" className="btn btn-primary text-purple-900" disabled={loading}>
                   <PlusIcon className="size-5" />
                   { loading ? "Creating..." : "Create Jot" }
                 </button>
-              </div>
+              </div>              
             </form>            
           </div>
         </div>
