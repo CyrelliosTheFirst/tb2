@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowLeftIcon, PlusIcon } from "lucide-react"
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-hot-toast";
+
 import api from "../lib/axios";
 import JotImage from '../components/JotImage';
 
@@ -16,7 +17,7 @@ const CreatePage = (jots) => {
   const navigate = useNavigate();  
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    
     /* 
       if (!title.trim() || !content.trim()) {
       toast.error("All fields are required");
@@ -79,7 +80,7 @@ const CreatePage = (jots) => {
             <div className="mb-4 text-2xl text-center">Create New Jot</div>
             <form onSubmit={handleSubmit}>
               <div className="form-control mb-4">
-                <span className="label-text text-center">Title</span>
+                <span className="label-text text-2xl text-center">Title</span>
                 <input
                   placeholder="Jot Title"
                   className="input input-bordered text-center"

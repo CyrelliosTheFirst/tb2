@@ -3,12 +3,29 @@ import { Link } from "react-router"
 import { CpuIcon, PlusIcon } from "lucide-react";
 import axios from 'axios';
 import { useState } from "react";
+
 import api from "../lib/axios";
+
+// 1. Define ParentForm OUTSIDE the main component
+function JotFind({ text, setText }) {
+  return (
+    <form>
+      <label>Find: </label>
+      <input 
+        key="query-input"
+        value={text}
+        className="items-center input-sm text-center"
+        placeholder="Type Jot Idea here..."
+        onChange={(e) => setText(e.target.value)} 
+      />
+    </form>
+  );
+}
 
 const Navbar = ({ sendJotsToHome }) => {
   const [jots, setJots] = useState([]);
-
-  const loadJots = async (e) => {
+  const [text, setText] = useState("");
+  const loadJots_OLD = async (e) => {
     e.preventDefault();
     try{
       var url = 'https://www.memedroid.com'
@@ -101,22 +118,63 @@ const Navbar = ({ sendJotsToHome }) => {
   const handleChildData = (data) => {
     setDataFromChild(data);
   };
- 
 
-  async function downloadAllImagesFromPage() {
+  async function getJsonData(url) {
     try {
-      const response = await api.get("/images/download", { responseType: "blob" });
-      const downloadUrl = URL.createObjectURL(response.data);
-      const link = document.createElement("a");
-      link.href = downloadUrl;
-      link.download = "memedroid-images.zip";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      const response = await fetch(url);
+      // Check if the HTTP status is 200-299
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }      
+      const data = await response.json();
+      //console.log(data);
+
+      return data;
     } catch (error) {
-      console.error("Could not download images:", error);
-      window.alert("Could not download the images. Check the backend logs for details.");
+      console.error("Failed to fetch JSON:", error);
     }
   }
+
+  async function downloadImage(imageUrl, filename = 'downloaded_image.jpg') {
+    try {
+      const response = await fetch(imageUrl);
+      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+      
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+
+      // Create a temporary anchor element to trigger the download
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      
+      document.body.appendChild(link);
+      link.click();
+      
+      // Clean up
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error('Download failed:', error);
+    }
+  }
+
+  async function downloadAllImagesFromQuery() {
+    try {
+      var API_KEY = '58776470-d8003a1c05f29daf9fe9edcc3';
+      var URL = "https://pixabay.com/api/?key="+API_KEY+"&q="+encodeURIComponent(text);
+      console.log(" QUERY: " + text);
+      const data = await getJsonData(URL);
+      data.hits.forEach((hit) => {
+        console.log(hit.id, hit.largeImageURL);
+        downloadImage(hit.largeImageURL);
+        console.log("image downloaded",hit.largeImageURL)
+      })
+    } catch(error) {
+      console.error("Failed to loop through JSON: ", error)
+    }
+  }
+
 
   return (
     <header className="bg-base-300 border-b border-base-content/10">
@@ -124,14 +182,27 @@ const Navbar = ({ sendJotsToHome }) => {
         <div className="flex items-center justify-between">
           <h1 className="text-3xl text-primary font-mono">Jotbox</h1>        
           {/* <h1 className=" text-3xl text-primary font-mono">Jots</h1> */}
+          {/*
           <button className="items-center btn btn-ghost" onClick={(e) => loadJots(e)}>
             <CpuIcon className="size-5" />
             Load Jots
           </button>
-          <button className="items-center btn btn-ghost" onClick={downloadAllImagesFromPage}>
+          */}
+          {/* */}
+          
+          {/* <div id="query" className="stat-title">
+            Find:
+          </div>          
+          <in
+          put className="items-center input-sm text-center"/> */}
+          {/*<JotFind/>*/}
+          {/* <input value={text} onChange={(e) => setText(e.target.value)}/> */}
+          <JotFind text={text} setText={setText}/>
+          <button className="items-center btn btn-ghost" onClick={downloadAllImagesFromQuery}>
             <CpuIcon className="size-5" />
-            Load Jots2
-          </button>    
+            Load Jots
+          </button>
+          {/* */}
           <div className="flex items-center gap-4">          
           <Link to={"/create"} className="btn btn-primary text-white">
             <PlusIcon className="size-5" />

@@ -1,0 +1,10 @@
+import React from 'react';
+
+function Images() {
+  // Matches all files inside src/assets/images (non-recursive)
+  const fileCount = Object.keys(import.meta.glob('/src/assets/images/*')).length;
+
+  return {fileCount}
+}
+
+export default Images;

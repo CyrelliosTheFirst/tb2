@@ -41,7 +41,7 @@ const HomePage = () => {
 
   return (    
     <div className="min-h-screen">      
-      <Navbar jots={jots} setJots={setJots} sendJotsToHome={sendJotsLength}/>
+      <Navbar jots={jots} setJots={setJots} sendJotsToHome={sendJotsLength(jots.length)}/>
 
       {isRateLimited && <RateLimitedUI />}
 

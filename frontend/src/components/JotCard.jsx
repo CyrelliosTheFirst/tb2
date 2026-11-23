@@ -84,11 +84,11 @@ const JotCard = ({ jot, jots, setJots }) => {
             className="card bg-base-100 hover:shadow-lg transition-all duration-200
                 border-t-4 border-solid border-[#6f00ff]">
             <div className="card-body">                
-                <div className="bg-base-100 hover:shadow-lg transition-all duration-200
-                border-b-4 border-solid border-[#ffd001]">{jot.imageName && JotImage(jot.imageName)}</div>
                 <p className="text-2xl text-center text-base-content">{jot.title}</p>
                 <p className="text-center text-base-content/70 line-clamp-3">{jot.content}</p>
                 <div className="card-actions text-center justify-between items-center mt-4">
+                <div className="text-center size-fit bg-base-100 hover:shadow-lg transition-all duration-200
+                border-b-4 border-solid border-[#ffd001]">{jot.imageName && JotImage(jot.imageName)}</div>
                     <span className="text-sm text-base-content/60">
                         { formatDate(new Date(jot.createdAt)) }
                     </span>
