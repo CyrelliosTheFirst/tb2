@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+#jot-find {
+    border:chocolate;
+    border-width: 10;
+
+}
+
+.custom-input::placeholder {
+  color: #888888;
+  opacity: 1; /* Ensures consistent color across browsers like Firefox */
+}

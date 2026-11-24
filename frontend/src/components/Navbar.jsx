@@ -12,9 +12,10 @@ function JotFind({ text, setText }) {
     <form>
       <label>Find: </label>
       <input 
+        id="jot-find"
         key="query-input"
         value={text}
-        className="items-center input-sm text-center"
+        className="input-sm font-bold bg-[#000000] text-orange-300 text-center"
         placeholder="Type Jot Idea here..."
         onChange={(e) => setText(e.target.value)} 
       />
