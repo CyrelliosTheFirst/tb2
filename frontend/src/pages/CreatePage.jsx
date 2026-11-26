@@ -97,7 +97,7 @@ const CreatePage = (jots) => {
                 <span className="label-text text-2xl text-center">Title</span>
                 <input
                   placeholder="Jot Title"
-                  className="input input-bordered text-center"
+                  className="input input-bordered text-lg text-center"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   type="text"
@@ -117,11 +117,11 @@ const CreatePage = (jots) => {
               <div className="form-control mb-4 gap-1">                
                 <span className="label-text text-2xl text-center">Image</span>
 
-                <div className="textarea textarea-bordered rounded-lg p-3">                  
+                <div className="textarea textarea-bordered rounded-lg">                  
                   <div className="image-parent flex items-center justify-center gap-3 text-center mb-4">
                     <JotDropdown imageName={imageName} setImageName={setImageName}/>
                     <span className="text-center image-count-child">                      
-                      <span className="text-center">
+                      <span className="text-center text-lg">
                         {!imageName ? <p>of 0</p> : <p>{"of "+ fileCount}</p>}
                       </span>
                     </span>                  

@@ -23,12 +23,15 @@ return {filename, url }
 function JotDropdown({ imageName, setImageName }) {
   return (    
     <select
-        className="text-center select-bordered border-2 rounded-lg"
+        className="text-center text-lg select-bordered border-2 rounded-lg"
         value={imageName}
         onChange={(e) => setImageName(e.target.value)}
     >
         {imageList.map((img, index) => (
-        <option key={img.filename} value={index}>
+        <option 
+            className=""
+            key={img.filename} 
+            value={index}>
             {index}
         </option>                    
         ))}
