@@ -191,13 +191,13 @@ const CreatePage = (jots) => {
                     <option value="" disabled>Select an image</option>
                     {imageList.map((img, index) => (
                       <option key={img.filename} value={index}>
-                        {index}
+                        {index + 1}
                       </option>                    
                     ))}
                   </select>
                   <span className="text-center image-count-child">                      
                     <span className="text-center">
-                      {!imageName ? <p>Select Image</p> : <p>{"of "+ fileCount}</p>}
+                      {!imageName ? <p></p> : <p>{"of "+ fileCount}</p>}
                     </span>
                   </span>
                   {/* <div className="text-center">
