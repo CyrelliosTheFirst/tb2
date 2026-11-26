@@ -1,1 +1,11 @@
 #Need to build Load Jots to pull to scrape a websites front page into 20 top pics ( use pexels, upsplash or memedroid ) then add to downloaded_images
+
+
+261124
+======
+Ended up going with pixabay.com's api to pull in URL's from their Fetch and download them by generating a link and clicking it per item returned. (hits)
+
+Got it to work on all 3 pages.
+
+Now considering adding a URL to create and the db so that it can store the URL it got the pic from and potentially post img with that as the src instead of downloading it.
+

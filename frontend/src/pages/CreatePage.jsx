@@ -173,7 +173,7 @@ const CreatePage = (jots) => {
                   <span className="label-text text-2xl text-center">Content</span>
                   <textarea
                     placeholder="Write your jot here..."
-                    className="textarea textarea-bordered h-32 text-xl text-center"
+                    className="textarea textarea-bordered text-xl text-center"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                   />
@@ -181,56 +181,35 @@ const CreatePage = (jots) => {
               <div className="form-control mb-4 gap-2">
               <div className="form-control mb-4">                
                 <span className="label-text text-2xl text-center">Image</span>
-                  <div className="image-parent text-center">
-                    <div className="text-center image-count-child">
-                      {/* {imageNameHasValue + " of " + fileCount}  */}
-                      <div className="text-center">
-                        {!imageName ? <p>Select Image</p> : <p>{parseInt(imageName, 10) + 1 + " of " + fileCount}</p>}
-                      </div>
-                      </div>
-                  </div>
-                {/* <input
-                  type="text"
-                  placeholder='Jot Image'
-                  className="input input-bordered mb-4 text-center text-xl text-white"
-                  value={imageName}
-                  onChange={(e) => setImageName(e.target.value)}
-                /> */}
-                {/* <div className="text-center">
-                  <label htmlFor="image-select">Choose a fruit: </label>
+                <div className="image-parent flex justify-center gap-3 text-center ">
+                  {/* <ImageDropdown/> */}
                   <select
-                    id="fruit-select"
                     className="text-center"
                     value={imageName}
                     onChange={(e) => setImageName(e.target.value)}
                   >
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
+                    <option value="" disabled>Select an image</option>
+                    {imageList.map((img, index) => (
+                      <option key={img.filename} value={index}>
+                        {index}
+                      </option>                    
+                    ))}
                   </select>
-
-                  <p>Selected: {imageName}</p>
-                </div> */}
-                {/* <ImageDropdown/> */}
-
-                <select
-                  value={imageName}
-                  onChange={(e) => setImageName(e.target.value)}
-                >
-                  <option value="" disabled>Select an image</option>
-                  {imageList.map((img, index) => (
-                    <option key={img.filename} value={index}>
-                      {index}
-                    </option>                    
-                  ))}
-                </select>
-              </div>
+                  <span className="text-center image-count-child">                      
+                    <span className="text-center">
+                      {!imageName ? <p>Select Image</p> : <p>{"of "+ fileCount}</p>}
+                    </span>
+                  </span>
+                  {/* <div className="text-center">
+                    {!imageName ? <p>Select Image</p> : <p>{parseInt(imageName, 10) + 1 + " of " + fileCount}</p>}
+                  </div> */}
+                </div>
                 <div                
                   className="bg-base-100 hover:shadow-lg transition-all duration-200
                     border-b-4 border-solid border-[#ffd001]">                      
                       {imageName && JotImage(imageName)}</div>
               </div>
-
+              </div>      
               <div className="form-control mb-4">
                 <div className="card-actions justify-end self-center">
                   <button type="submit" className="btn btn-primary text-white" disabled={loading}>
