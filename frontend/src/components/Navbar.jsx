@@ -3,25 +3,11 @@ import { Link } from "react-router"
 import { CpuIcon, PlusIcon } from "lucide-react";
 import axios from 'axios';
 import { useState } from "react";
+import JotFind from './JotFind';
 
 import api from "../lib/axios";
 
-// 1. Define ParentForm OUTSIDE the main component
-function JotFind({ text, setText }) {
-  return (
-    <form>
-      <label>Find: </label>
-      <input 
-        id="jot-find"
-        key="query-input"
-        value={text}
-        className="input-sm font-bold bg-[#000000] text-orange-300 text-center"
-        placeholder="Type Jot Idea here..."
-        onChange={(e) => setText(e.target.value)} 
-      />
-    </form>
-  );
-}
+
 
 const Navbar = ({ sendJotsToHome }) => {
   const [jots, setJots] = useState([]);
@@ -176,34 +162,20 @@ const Navbar = ({ sendJotsToHome }) => {
     }
   }
 
-
   return (
     <header className="bg-base-300 border-b border-base-content/10">
       <div className="mx-auto max-w-6xl p-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl text-primary font-mono">Jotbox</h1>        
-          {/* <h1 className=" text-3xl text-primary font-mono">Jots</h1> */}
-          {/*
-          <button className="items-center btn btn-ghost" onClick={(e) => loadJots(e)}>
-            <CpuIcon className="size-5" />
-            Load Jots
-          </button>
-          */}
-          {/* */}
+          <h1 className="text-3xl text-primary font-mono">Jotbox</h1>
           
-          {/* <div id="query" className="stat-title">
-            Find:
-          </div>          
-          <in
-          put className="items-center input-sm text-center"/> */}
-          {/*<JotFind/>*/}
-          {/* <input value={text} onChange={(e) => setText(e.target.value)}/> */}
-          <JotFind text={text} setText={setText}/>
-          <button className="items-center btn btn-ghost" onClick={downloadAllImagesFromQuery}>
-            <CpuIcon className="size-5" />
-            Load Jots
-          </button>
-          {/* */}
+          <div className="find-section flex items-center gap-3">
+            <JotFind text={text} setText={setText}/>
+            <button className="btn btn-ghost" onClick={downloadAllImagesFromQuery}>
+              <CpuIcon className="size-5" />
+              Load Jots
+            </button>
+          </div>
+
           <div className="flex items-center gap-4">          
           <Link to={"/create"} className="btn btn-primary text-white">
             <PlusIcon className="size-5" />

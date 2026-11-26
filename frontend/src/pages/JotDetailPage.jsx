@@ -129,6 +129,7 @@ const JotDetailPage = () => {
               <div className="form-control mb-4">                
                 <span className="label-text text-2xl text-center">Image</span>
                 <input
+                  disabled
                   type="text"
                   placeholder='Jot Image'
                   className="input input-bordered text-center text-xl text-white"

@@ -6,6 +6,9 @@ import { toast } from "react-hot-toast";
 
 import api from "../lib/axios";
 import JotImage from '../components/JotImage';
+import ImageDropdown from '../components/ImageDropdown';
+import JotDropdown from '../components/JotDropdown';
+// import JotDropdown from '../components/JotDropdown_old';
 
 const CreatePage = (jots) => {
   const [title, setTitle] = useState("");
@@ -14,7 +17,7 @@ const CreatePage = (jots) => {
   const [loading, setLoading] = useState(false);
   // const [jots, setJots] = useState([]);
   
-  const fileCount = Object.keys(import.meta.glob("/images/*")).length;
+  const fileCount = Object.keys(import.meta.glob("/images/*")).length - 2;
 
   // 1. Grab all images in src/images eagerly
   const imageModules = import.meta.glob('/images/*.{png,jpg,jpeg,svg,webp}', {
@@ -34,76 +37,10 @@ const CreatePage = (jots) => {
     // return { filename, url };
   });
   
-  const setImageNameClean = (newName) => {
-    console.log("imageName: " + imageName);
-    console.log("newName: " + newName);
-    
-    const fixNameL = newName.split("(")[0];
-    console.log("fixName (Left):  " + fixNameL);
-
-    const fixNameR = fixNameL[1].split(")");
-    console.log("fixName (Right): " + fixNameR);
-
-    const fixName = fixNameR[0];    
-    console.log("fixName : " + fixName);
-
-    setImageName(fixName);        
-    console.log("imageName (End): " + (imageName))
-
-    return fixName;
-  }
-  
-  function ImageDropdown() {
-    const [selectedUrl, setSelectedUrl] = useState(imageList[0]?.url || '');
-    
-    return (
-      <div>
-        <select
-          value={imageName}
-          onChange={(e) => setImageNameClean(e.target.value)}
-        >
-          <option value="" disabled>Select an image</option>
-
-          {imageList.map((img, index) => (
-            <option key={img.filename} value={img.url}>
-              {index}
-            </option>
-            
-          ))}
-          <option>13</option>
-        </select>
-
-        {/* Optional: Preview the selected image */}
-        {selectedUrl && (
-          <div style={{ marginTop: '1rem' }}>
-            <img src={imageName} alt="Selected preview" width={200} />
-          </div>
-        )}
-      </div>
-    );
-  }
-  
-  // const imageNameHasValue = () => {
-  //   if (imageName == null) {
-  //     imageNameHasValue = False
-  //   }
-  //   else {
-  //     imageNameHasValue = True
-  //   }
-  //   return imageNameHasValue
-  // }
-
   const navigate = useNavigate();  
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    /* 
-      if (!title.trim() || !content.trim()) {
-      toast.error("All fields are required");
-      return;
-    } 
-    */
-
+   
     setLoading(true);
     try{
       await api.post("/jots", {
@@ -112,9 +49,7 @@ const CreatePage = (jots) => {
         imageName
       });
       toast.success("Jot created successfully");
-      console.log(jots)
-      // imageName=jots.length+1
-      // console.log("in:" + imageName)
+      console.log(jots)      
       navigate("/");
       
     } catch (error) {
@@ -156,7 +91,7 @@ const CreatePage = (jots) => {
         
         <div className="card bg-base-100">
           <div className="card-body">
-            <div className="mb-4 text-2xl text-center">Create New Jot</div>
+            <div className="mb-4 text-3xl font-bold text-center">Create New Jot</div>
             <form onSubmit={handleSubmit}>
               <div className="form-control mb-4">
                 <span className="label-text text-2xl text-center">Title</span>
@@ -173,50 +108,40 @@ const CreatePage = (jots) => {
                   <span className="label-text text-2xl text-center">Content</span>
                   <textarea
                     placeholder="Write your jot here..."
-                    className="textarea textarea-bordered text-xl text-center"
+                    className="textarea h-12 textarea-bordered text-lg text-center"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                   />
               </div>
               <div className="form-control mb-4 gap-2">
-              <div className="form-control mb-4">                
+              <div className="form-control mb-4 gap-1">                
                 <span className="label-text text-2xl text-center">Image</span>
-                <div className="image-parent flex justify-center gap-3 text-center ">
-                  {/* <ImageDropdown/> */}
-                  <select
-                    className="text-center"
-                    value={imageName}
-                    onChange={(e) => setImageName(e.target.value)}
-                  >
-                    <option value="" disabled>Select an image</option>
-                    {imageList.map((img, index) => (
-                      <option key={img.filename} value={index}>
-                        {index + 1}
-                      </option>                    
-                    ))}
-                  </select>
-                  <span className="text-center image-count-child">                      
-                    <span className="text-center">
-                      {!imageName ? <p></p> : <p>{"of "+ fileCount}</p>}
-                    </span>
-                  </span>
-                  {/* <div className="text-center">
-                    {!imageName ? <p>Select Image</p> : <p>{parseInt(imageName, 10) + 1 + " of " + fileCount}</p>}
-                  </div> */}
+
+                <div className="textarea textarea-bordered rounded-lg p-3">                  
+                  <div className="image-parent flex items-center justify-center gap-3 text-center mb-4">
+                    <JotDropdown imageName={imageName} setImageName={setImageName}/>
+                    <span className="text-center image-count-child">                      
+                      <span className="text-center">
+                        {!imageName ? <p>of 0</p> : <p>{"of "+ fileCount}</p>}
+                      </span>
+                    </span>                  
+                  </div>
+                  <div                
+                    className="bg-base-100 hover:shadow-lg transition-all duration-200
+                      border-b-4 border-solid border-[#ffd001]">
+                        {imageName && JotImage(imageName)}</div>
                 </div>
-                <div                
-                  className="bg-base-100 hover:shadow-lg transition-all duration-200
-                    border-b-4 border-solid border-[#ffd001]">                      
-                      {imageName && JotImage(imageName)}</div>
-              </div>
-              </div>      
-              <div className="form-control mb-4">
-                <div className="card-actions justify-end self-center">
-                  <button type="submit" className="btn btn-primary text-white" disabled={loading}>
-                    <PlusIcon className="size-5" />
-                    { loading ? "Creating..." : "Create Jot" }
-                  </button>
+                </div>      
+                <div className="form-control mb-4">
+                  <div className="card-actions justify-end self-center">
+                    <button type="submit" className="btn btn-primary text-white" disabled={loading}>
+                      <PlusIcon className="size-5" />
+                      { loading ? "Creating..." : "Create Jot" }
+                    </button>
+                  </div>
                 </div>
+
+
               </div>
             </form>            
           </div>

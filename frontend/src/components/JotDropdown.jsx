@@ -1,36 +1,39 @@
-import { useState } from 'react';
+import React from 'react'
 
-const options = [
-  { id: 1, label: 'Option One', value: 'one' },
-  { id: 2, label: 'Option Two', value: 'two' },
-  { id: 3, label: 'Option Three', value: 'three' },
-];
+const fileCount = Object.keys(import.meta.glob("/images/*")).length - 2;
 
 // 1. Grab all images in src/images eagerly
 const imageModules = import.meta.glob('/images/*.{png,jpg,jpeg,svg,webp}', {
-  eager: true,
-  import: 'default',
+eager: true,
+import: 'default',
 });
 
 // 2. Convert the object into a clean array of { name, url }
 const imageList = Object.entries(imageModules).map(([path, url]) => {
-  const filename = path.split('/').pop(); // e.g., "logo.png"
-  return { filename, url };
+const filename = path.split('/').pop(); // e.g., "logo.png"
+// console.log("filename: " + filename)
+
+const fixNameL = filename.split(")")[0];
+const fixNameR = fixNameL.split("(")[0];
+
+return {filename, url }
+// return { filename, url };
 });
 
-export default function JotDropdown(imageName, setImageName) {
-  const [selected, setSelected] = useState('');
-
-  return (
-    <select value={selected} onChange={(e) => setSelected(e.target.value)}>
-      <option value="" disabled>
-        -- Select an option --
-      </option>
-      {imageList.map((opt) => (
-        <option key={opt.id} value={opt.value}>
-          {opt.label}
-        </option>
-      ))}
+function JotDropdown({ imageName, setImageName }) {
+  return (    
+    <select
+        className="text-center select-bordered border-2 rounded-lg"
+        value={imageName}
+        onChange={(e) => setImageName(e.target.value)}
+    >
+        {imageList.map((img, index) => (
+        <option key={img.filename} value={index}>
+            {index}
+        </option>                    
+        ))}
     </select>
-  );
+  )
 }
+
+export default JotDropdown
