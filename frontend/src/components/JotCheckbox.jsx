@@ -1,17 +1,14 @@
 import { useState } from "react";
 
-function JotCheckbox() {
-  const [isChecked, setIsChecked] = useState(true);
-
+function JotCheckbox({ isChecked, onCheckboxChange, label }) {
   return (
     <label className="flex items-center justify-center gap-2 cursor-pointer">
       <input
         type="checkbox"
         checked={isChecked}
-        onChange={(e) => setIsChecked(e.target.checked)}
-        className="checkbox"
+        onChange={(e) => onCheckboxChange(e.target.checked)}
       />
-      <span>Use URL:</span>      
+      {label}
     </label>
   );
 } export default JotCheckbox

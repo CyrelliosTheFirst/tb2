@@ -12,6 +12,7 @@ import api from "../lib/axios";
 const Navbar = ({ sendJotsToHome }) => {
   const [jots, setJots] = useState([]);
   const [text, setText] = useState("");
+
   const loadJots_OLD = async (e) => {
     e.preventDefault();
     try{
@@ -171,35 +172,24 @@ const Navbar = ({ sendJotsToHome }) => {
       data.hits.forEach((hit) => {
         console.log(hit.id, hit.largeImageURL);
         //downloadImage(hit.largeImageURL);
-        postQueryImage(hit.largeQueryURL);
-        console.log("image downloaded",hit.largeImageURL)
+        postQueryImage(hit.largeImageURL);
+        console.log("image posted", hit.largeImageURL)
       })
     } catch(error) {
       console.error("Failed to loop through JSON: ", error)
     }
   }
 
-  async function postQueryImage(imageUrl, filename = 'downloaded_image.jpg') {
+  async function postQueryImage(imageUrl) {
     try {
-      const response = await fetch(imageUrl);
-      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
-      
-      const blob = await response.blob();
-      const blobUrl = URL.createObjectURL(blob);
-
-      // Create a temporary anchor element to trigger the download
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = filename;
-      
-      document.body.appendChild(link);
-      link.click();
-      
-      // Clean up
-      document.body.removeChild(link);
-      URL.revokeObjectURL(blobUrl);
+      console.log("imageUrl", imageUrl)
+      await api.post("/images", 
+        { 
+          imageURL: imageUrl
+        }
+      );
     } catch (error) {
-      console.error('Download failed:', error);
+      console.error("Error creating Image", error);
     }
   }
 

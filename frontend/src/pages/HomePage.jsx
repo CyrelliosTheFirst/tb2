@@ -53,7 +53,7 @@ const HomePage = () => {
         {jots.length > 0 && !isRateLimited && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
-            {jots.map((jot) => (               
+            {jots.map((jot) => (
               <JotCard key={jot._id} jot={jot} setJots={setJots} />
             ))}
 

@@ -24,12 +24,12 @@ export async function getJotById (req, res) {
 
 export async function createJot (req, res) {
     try {
-        const {title, content, imageName} = req.body
+        const {title, content, imageName, imageUrl} = req.body
 
         if (!title.trim() || !content.trim()) {
             return res.status(400).json({message: "Title and content are required"});
         }
-        const newJot = new Jot({title, content, imageName})
+        const newJot = new Jot({title, content, imageName, imageUrl})
         /* 
             console.log("req image: ", req.body.imageName)
             console.log("res image: ", res.imageName)
@@ -48,7 +48,7 @@ export async function updateJot (req, res) {
         const {title,content, imageName} = req.body
         const updatedJot = await Jot.findByIdAndUpdate(
             req.params.id, 
-            {title, content, imageName},
+            {title, content, imageName, imageUrl},
             {
                 new: true
             })

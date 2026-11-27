@@ -15,6 +15,10 @@ const jotSchema = new mongoose.Schema({
         type: String,
         required: false
     },
+    imageUrl: {
+        type: String,
+        required: false
+    }
 },
 { timestamps: true} // createdAt, updatedAt - auto for mongodb)
 );

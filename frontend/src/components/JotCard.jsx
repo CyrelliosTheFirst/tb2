@@ -6,9 +6,10 @@ import { toast } from 'react-hot-toast';
 import { formatDate} from "../lib/utils";
 import api from '../lib/axios';
 import JotImage from './JotImage';
+import ImageDisplay from './ImageDisplay';
 
 
-const JotCard = ({ jot, jots, setJots }) => {
+const JotCard = ({ key, jot, setJots }) => {
     const handleDelete = async (e, id) => {
         e.preventDefault(); // get rid of navigation behavior
         
@@ -32,7 +33,12 @@ const JotCard = ({ jot, jots, setJots }) => {
                 <div className="labeled-content grid">
                     <p className="text-2xl text-center text-base-content">{jot.title}</p>
                     <p className="text-center text-base-content/70 line-clamp-3">{jot.content}</p>
-                    <div className="text-center size-fit bg-base-100 hover:shadow-lg transition-all duration-200 border-b-4 border-solid border-[#ffd001]">{jot.imageName && JotImage(jot.imageName)}</div>
+                    <div className="text-center size-fit bg-base-100 hover:shadow-lg 
+                            transition-all duration-200 border-b-4 border-solid 
+                            border-[#ffd001]">
+                        {jot.imageName ?
+                        jot.imageName && JotImage(jot.imageName) :
+                        ImageDisplay(jot.imageUrl)}</div>
                 </div>                
                 <div className="card-actions mt-auto flex flex-wrap content-end text-center justify-between">
                     <span className="text-sm text-base-content/60">{ formatDate(new Date(jot.createdAt)) }</span>

@@ -13,7 +13,6 @@ export async function getAllImages (req, res) {
 export async function getImageById (req, res) {
     try {
         const image = await Image.findById(req.params.id)
-        // res.status(200).json(image);
         if (!image) return res.status(404).json({message: "Image not found"}); 
         res.json(image);
     } catch (error) {
@@ -24,9 +23,7 @@ export async function getImageById (req, res) {
 
 export async function createImage (req, res) {
     try {
-        // console.log(req.body)
         const { imageURL } = req.body
-        // console.log(imageURL)
         if (!imageURL.trim()) {
             return res.status(400).json({message: "imageURL is required"});
         }

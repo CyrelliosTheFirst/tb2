@@ -8,6 +8,7 @@ import { ArrowLeftIcon, Trash2Icon } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from "../lib/axios";
 import JotImage from '../components/JotImage';
+import ImageDisplay from '../components/ImageDisplay';
 
 const JotDetailPage = () => {
   const [jot, setJot ] = useState(null);
@@ -140,7 +141,9 @@ const JotDetailPage = () => {
                 <div
                   className="bg-base-100 hover:shadow-lg transition-all duration-200
                     border-b-4 border-solid border-[#ffd001]">
-                      {jot.imageName && JotImage(jot.imageName)}</div>
+                      {jot.imageName ?
+                        jot.imageName && JotImage(jot.imageName) :
+                        ImageDisplay(jot.imageUrl)}</div>
               </div>
               
               <div className="card-actions justify-end self-center">
