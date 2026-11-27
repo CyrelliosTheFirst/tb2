@@ -1,0 +1,46 @@
+button onClick firing without clicking
+
+
+
+
+
+AI Overview
+A button's onClick handler usually fires without a click because the function is being called immediately during render or script execution instead of being passed as a function reference. 
+
+Stack Overflow
+ +1
+1. Immediate Invocation (Most Common)
+Adding parentheses () to the function name executes it right away and assigns its return value to the event handler rather than waiting for the click. 
+
+Medium
+·Yuhan "Helios" Liu
+ +1
+React / JSX:
+Wrong: <button onClick={handleClick()}>Click</button> (Runs on every render)
+Fix (no arguments): <button onClick={handleClick}>Click</button>
+Fix (with arguments): <button onClick={() => handleClick(id)}>Click</button> 
+
+The freeCodeCamp Forum
+ +1
+Vanilla JavaScript (addEventListener or .onclick):
+Wrong: btn.addEventListener('click', handleClick()); (Runs when the line is read)
+Fix (no arguments): btn.addEventListener('click', handleClick);
+Fix (with arguments): btn.addEventListener('click', () => handleClick(id)); 
+
+Reddit
+·r/learnjavascript
+ +2
+(Note: Inline HTML attributes like <button onclick="handleClick()"> are the exception—they require parentheses because the browser wraps the string in a function automatically.) 
+
+Codecademy
+2. Other Common Causes
+Accidental Enter or Space key press. If a button currently has focus, pressing Enter or Space triggers its click event. 
+
+Quora
+Implicit form submission. A <button> inside a <form> defaults to type="submit". Pressing Enter inside any text input in that form will automatically trigger a click on the first submit button. Add type="button" to prevent this. 
+
+Quora
+Event bubbling. If the onClick is attached to a parent container (like a <div>) rather than the button itself, clicking anything inside that container will fire the handler. 
+
+Quora
+If those don't solve it, share your code snippet (and let me know if you're using React or plain JavaScript), and I can pinpoint the exact bug.

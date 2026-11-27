@@ -1,0 +1,21 @@
+input-bordered class not working
+
+
+
+
+AI Overview
+
+When an input-border class fails to apply, it is almost always due to CSS selector specificity, class naming mismatches, or framework/component scoping.
+
+Common Fixes
+
+• Check CSS Selector Specificity. Type selectors like input[type="text"] carry higher specificity than a single class like .input-border, causing your browser to ignore the class. Increase specificity by targeting input.input-border instead.
+• Verify className vs. class in JSX. If you are writing React components, using class="input-border" instead of className="input-border" will prevent the style from applying properly.
+• Include a Border Style. In standard CSS, setting border-width or border-color alone will not show anything unless border-style (e.g., solid) is also defined—use shorthand like border: 1px solid #ccc;.
+• Check CSS Modules or Scoping. If your stylesheet ends in .module.css, a plain string className="input-border" won't match the hashed class name; import the file (import styles from './File.module.css') and use className={styles['input-border']}.
+• Inspect Active Focus Outlines. If the border looks wrong only when clicking into the field, the browser's default :focus outline is likely covering it. Add outline: none; alongside your custom :focus border rules.
+• Verify Tailwind / Utility Classes. input-border is not a built-in utility class in Tailwind CSS or Bootstrap; if you are using Tailwind, combine border with a color utility like border-gray-300 or define input-border under @layer components.
+If you'd like to share:
+• Your HTML/JSX snippet and CSS rule
+• Whether you're using plain CSS, Tailwind, or CSS Modules
+I can pinpoint the exact override and give you the fix.

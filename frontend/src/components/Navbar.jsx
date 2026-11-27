@@ -162,6 +162,47 @@ const Navbar = ({ sendJotsToHome }) => {
     }
   }
 
+  async function postQueryImages() {
+    try {
+      var API_KEY = '58776470-d8003a1c05f29daf9fe9edcc3';
+      var URL = "https://pixabay.com/api/?key="+API_KEY+"&q="+encodeURIComponent(text);
+      console.log(" QUERY: " + text);
+      const data = await getJsonData(URL);
+      data.hits.forEach((hit) => {
+        console.log(hit.id, hit.largeImageURL);
+        //downloadImage(hit.largeImageURL);
+        postQueryImage(hit.largeQueryURL);
+        console.log("image downloaded",hit.largeImageURL)
+      })
+    } catch(error) {
+      console.error("Failed to loop through JSON: ", error)
+    }
+  }
+
+  async function postQueryImage(imageUrl, filename = 'downloaded_image.jpg') {
+    try {
+      const response = await fetch(imageUrl);
+      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+      
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+
+      // Create a temporary anchor element to trigger the download
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      
+      document.body.appendChild(link);
+      link.click();
+      
+      // Clean up
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error('Download failed:', error);
+    }
+  }
+
   return (
     <header className="bg-base-300 border-b border-base-content/10">
       <div className="mx-auto max-w-6xl p-4">
@@ -170,7 +211,7 @@ const Navbar = ({ sendJotsToHome }) => {
           
           <div className="find-section flex items-center gap-3">
             <JotFind text={text} setText={setText}/>
-            <button className="btn btn-ghost" onClick={downloadAllImagesFromQuery}>
+            <button className="btn btn-ghost" onClick={postQueryImages}>
               <CpuIcon className="size-5" />
               Load Jots
             </button>
@@ -187,5 +228,4 @@ const Navbar = ({ sendJotsToHome }) => {
     </header>
   )
 }
-
 export default Navbar

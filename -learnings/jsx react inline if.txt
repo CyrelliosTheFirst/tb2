@@ -1,0 +1,69 @@
+jsx react inline if
+
+
+
+You cannot write standard if statements directly inside JSX because JSX compiles down to JavaScript function calls. Instead, you use JavaScript expressions wrapped in curly braces {}, primarily the logical && operator or the ternary ? : operator.
+
+1. Inline "If" (&& Operator)
+
+Use the logical && operator when you want to render an element only if a condition is true, and render nothing otherwise.
+jsx
+function Notification({ hasUnread }) {
+  return (
+    <div>
+      <h1>Dashboard</h1>
+      {hasUnread && <p>You have new messages!</p>}
+    </div>
+  );
+}
+Use code with caution.
+• Watch out for 0: Do not put numbers on the left side of && (e.g., messages.length && <List />). If messages.length is 0, React will render the number 0 on the screen instead of nothing. Convert it to a boolean first (messages.length > 0 && <List />).
+
+2. Inline "If-Else" (Ternary Operator)
+
+Use the ternary operator (condition ? trueResult : falseResult) when you want to choose between two different elements.
+jsx
+function UserGreeting({ isLoggedIn }) {
+  return (
+    <div>
+      {isLoggedIn ? (
+        <button>Log Out</button>
+      ) : (
+        <button>Log In</button>
+      )}
+    </div>
+  );
+}
+Use code with caution.
+
+3. Inline Attributes and Classes
+
+You can also use these operators inside HTML/component props to conditionally apply CSS classes or attributes:
+jsx
+<button className={isActive ? 'btn-primary' : 'btn-secondary'}>
+  Submit
+</button>
+Use code with caution.
+
+4. Handling Complex else if Logic
+
+If you have more than two conditions, nested ternaries become hard to read. As documented in the React Conditional Rendering Guide, it is cleaner to handle complex if / else if / else logic before the return statement:
+jsx
+function StatusBadge({ status }) {
+  let content;
+
+  if (status === 'loading') {
+    content = <span>Loading...</span>;
+  } else if (status === 'error') {
+    content = <span>Error loading data.</span>;
+  } else {
+    content = <span>Ready!</span>;
+  }
+
+  return <div className="badge">{content}</div>;
+}
+Use code with caution.
+If you have a specific snippet of JSX you're trying to conditionally render, paste it here and tell me:
+• The conditions you are checking
+• What should display for each state
+I can write the exact JSX syntax for you.

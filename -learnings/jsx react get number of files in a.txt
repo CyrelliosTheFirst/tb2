@@ -1,0 +1,97 @@
+jsx react get number of files in a folder
+
+
+
+
+AI Overview
+Because React runs in the browser, JavaScript cannot directly read a folder on a computer or server due to browser security restrictions. How you get the file count depends on where the folder lives.
+Here are the three standard ways to handle this in a React (Vite) setup:
+1. Counting Files in Your React Project Folder (Build Time)
+If you want to count files inside a directory within your React project (such as src/assets/images), use Vite's built-in import.meta.glob feature. Vite resolves this at build time and returns an object of matching file paths.
+jsx
+import React from 'react';
+
+function AssetCounter() {
+  // Matches all files inside src/assets/images (non-recursive)
+  const files = import.meta.glob('/src/assets/images/*');
+  const fileCount = Object.keys(files).length;
+
+  return <p>Total files in project folder: {fileCount}</p>;
+}
+
+export default AssetCounter;
+Use code with caution.
+Include subfolders. Use **/* instead of /* in the path.
+2. Counting Files from a Backend Server (Express / Node.js)
+If the folder lives on a server, create an API endpoint using Node's fs module and fetch the count in React. 
+
+Medium
+·Jeremy Ikwuje
+Backend (Express):
+javascript
+import express from 'express';
+import fs from 'fs';
+
+const app = express();
+
+app.get('/api/file-count', (req, res) => {
+  fs.readdir('./uploads', (err, files) => {
+    if (err) return res.status(500).json({ error: 'Unable to read folder' });
+    res.json({ count: files.length });
+  });
+});
+Use code with caution.
+Frontend (React JSX):
+jsx
+import { useState, useEffect } from 'react';
+
+function ServerFolderCounter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    fetch('http://localhost:5000/api/file-count')
+      .then((res) => res.json())
+      .then((data) => setCount(data.count))
+      .catch((err) => console.error(err));
+  }, []);
+
+  return <p>Total files on server: {count}</p>;
+}
+Use code with caution.
+Exclude subfolders. fs.readdir counts both files and subdirectories. Pass { withFileTypes: true } and filter with files.filter(item => item.isFile()).length if you only want files. 
+
+Medium
+·Jeremy Ikwuje
+3. Letting a User Select a Local Folder on Their Device
+If you want a user to pick a folder from their own computer, use a file <input> with the webkitdirectory attribute.
+jsx
+import { useState } from 'react';
+
+function LocalFolderPicker() {
+  const [fileCount, setFileCount] = useState(0);
+
+  const handleFolderSelect = (event) => {
+    // event.target.files contains all files inside the selected folder and subfolders
+    const files = event.target.files;
+    setFileCount(files.length);
+  };
+
+  return (
+    <div>
+      <input
+        type="file"
+        webkitdirectory="true"
+        directory=""
+        multiple
+        onChange={handleFolderSelect}
+      />
+      <p>Selected folder contains {fileCount} files.</p>
+    </div>
+  );
+}
+Use code with caution.
+Which setup matches your goal:
+Counting project assets (e.g., images in src/)
+Reading a server folder via Express/Node
+Letting a user upload/select a local folder
+Let me know if you also need to filter by specific file types (like .png or .jpg) or exclude subfolders, and I can adjust the code.

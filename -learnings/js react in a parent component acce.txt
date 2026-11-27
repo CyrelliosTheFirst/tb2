@@ -1,0 +1,1 @@
+js react in a parent component access variable stored in child component

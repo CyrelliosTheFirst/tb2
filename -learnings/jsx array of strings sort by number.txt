@@ -1,0 +1,45 @@
+jsx array of strings sort by number
+
+
+To sort an array of strings numerically in JSX, create a shallow copy of the array first (using [...array] or .toSorted()) and pass a numeric comparison function to .sort() before mapping over it.
+Because .sort() mutates the original array in place, copying it first prevents accidental state mutation bugs in React.
+
+1. Array of Numeric Strings (e.g., ["10", "2", "100"])
+
+Subtracting strings in JavaScript (a - b) automatically coerces them into numbers:
+jsx
+function NumberList() {
+  const items = ["10", "2", "100", "25"];
+
+  return (
+    <ul>
+      {[...items]
+        .sort((a, b) => Number(a) - Number(b)) // Ascending (use b - a for descending)
+        .map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+    </ul>
+  );
+}
+Use code with caution.
+
+2. Mixed Alphanumeric Strings (e.g., ["Item 10", "Item 2", "Item 1"])
+
+If your strings contain letters and numbers, use localeCompare() with { numeric: true } so "Item 2" comes before "Item 10":
+jsx
+function AlphanumericList() {
+  const items = ["Item 10", "Item 2", "Item 1", "Item 20"];
+
+  return (
+    <ul>
+      {[...items]
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+        .map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+    </ul>
+  );
+}
+Use code with caution.
+Note: If your target browsers support ES2023+, you can replace [...items].sort(...) with items.toSorted(...) for the same non-mutating result.
+If you have a specific string format (like currency, decimals, or prefixes) or want to sort ascending vs. descending, share a quick example of your array and I can adjust the code.

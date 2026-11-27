@@ -8,6 +8,8 @@ import api from "../lib/axios";
 import JotImage from '../components/JotImage';
 import ImageDropdown from '../components/ImageDropdown';
 import JotDropdown from '../components/JotDropdown';
+import JotCheckbox from '../components/JotCheckbox';
+
 // import JotDropdown from '../components/JotDropdown_old';
 
 const CreatePage = (jots) => {
@@ -126,12 +128,19 @@ const CreatePage = (jots) => {
                       </span>
                     </span>                  
                   </div>
+                  <div className="form-control mb-4">
+                    <JotCheckbox/>
+                    <input disabled
+                    className="input input-bordered">
+                    </input>
+                  </div>
                   <div                
                     className="bg-base-100 hover:shadow-lg transition-all duration-200
                       border-b-4 border-solid border-[#ffd001]">
                         {imageName && JotImage(imageName)}</div>
+                  </div>                
                 </div>
-                </div>      
+                
                 <div className="form-control mb-4">
                   <div className="card-actions justify-end self-center">
                     <button type="submit" className="btn btn-primary text-white" disabled={loading}>
@@ -140,8 +149,6 @@ const CreatePage = (jots) => {
                     </button>
                   </div>
                 </div>
-
-
               </div>
             </form>            
           </div>

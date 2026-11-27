@@ -1,0 +1,78 @@
+jsx css input placeholder color
+
+
+
+
+AI Overview
+To change an <input> placeholder color in JSX, use an external CSS file (or CSS Module) with the ::placeholder pseudo-element, because React's inline style={{}} prop does not support pseudo-elements. 
+
+Stack Overflow
+ +1
+1. External CSS / CSS Modules (Recommended)
+Assign a className to your input in JSX, then target it with ::placeholder in your CSS file. 
+
+MDN Web Docs
+ +1
+Component (App.jsx)
+jsx
+import './App.css';
+
+export default function MyForm() {
+  return (
+    <input
+      type="text"
+      className="custom-input"
+      placeholder="Enter your name..."
+    />
+  );
+}
+Use code with caution.
+Stylesheet (App.css)
+css
+.custom-input::placeholder {
+  color: #888888;
+  opacity: 1; /* Ensures consistent color across browsers like Firefox */
+}
+Use code with caution.
+(Note: Firefox lowers placeholder opacity by default, so adding opacity: 1 makes the exact hex color render consistently.) 
+
+W3Schools
+ +1
+2. Tailwind CSS (If Installed)
+If your project uses Tailwind, apply the placeholder-* utility class directly in className:
+jsx
+<input
+  type="text"
+  className="placeholder-slate-400 text-black border p-2"
+  placeholder="Enter your name..."
+/>
+Use code with caution.
+3. Dynamic Inline <style> Tag (Without Separate Files)
+If you need to set the color dynamically via React state or props without creating a separate .css file, inject a <style> tag inside your component: 
+
+GeeksforGeeks
+jsx
+export default function DynamicInput({ placeholderColor = 'crimson' }) {
+  return (
+    <>
+      <style>{`
+        .dynamic-input::placeholder {
+          color: ${placeholderColor};
+          opacity: 1;
+        }
+      `}</style>
+      <input
+        type="text"
+        className="dynamic-input"
+        placeholder="Dynamic placeholder..."
+      />
+    </>
+  );
+}
+Use code with caution.
+If you're using a specific styling setup (like Tailwind, CSS Modules, or Styled Components), let me know and I can give you the exact syntax for it.
+Try without personalization
+
+
+
+

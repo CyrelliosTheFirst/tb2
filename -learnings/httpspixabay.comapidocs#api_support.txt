@@ -1,0 +1,23 @@
+https://pixabay.com/api/docs/#api_support
+
+
+
+
+
+JavaScript Example
+var API_KEY = '58776470-d8003a1c05f29daf9fe9edcc3';
+var URL = "https://pixabay.com/api/?key="+API_KEY+"&q="+encodeURIComponent('red roses');
+$.getJSON(URL, function(data){
+if (parseInt(data.totalHits) > 0)
+    $.each(data.hits, function(i, hit){ console.log(hit.pageURL); });
+else
+    console.log('No hits');
+});
+
+
+
+
+Support
+Request full API access for retrieving high resolution images.
+
+Contact us if you have any questions about the API.

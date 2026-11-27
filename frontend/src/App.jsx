@@ -1,12 +1,10 @@
 import React from 'react'
 import { Routes, Route } from 'react-router'
 
+import './index.css'
 import HomePage from './pages/HomePage'
-import HomePage3 from './pages/HomePage3'
 import CreatePage from './pages/CreatePage'
 import JotDetailPage from './pages/JotDetailPage'
-
-import './index.css'
 
 const App = () => {
   return (    

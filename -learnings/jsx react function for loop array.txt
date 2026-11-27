@@ -1,0 +1,46 @@
+jsx react function for loop array
+
+In React, you cannot write a traditional for loop directly inside JSX curly braces {} because JSX only accepts expressions that return a value, whereas for is a statement.
+To render an array in a React function component, use .map() directly inside JSX or run a standard for loop before the return statement.
+
+1. Recommended: Using .map() inside JSX
+
+The cleanest and most common React approach is calling .map() on your array to return a new array of JSX elements.
+jsx
+function ItemList() {
+  const fruits = ['Apple', 'Banana', 'Cherry'];
+
+  return (
+    <ul>
+      {fruits.map((fruit, index) => (
+        <li key={index}>{fruit}</li>
+      ))}
+    </ul>
+  );
+}
+Use code with caution.
+
+2. Using a for loop before return
+
+If you specifically need a traditional for loop (for example, to break early or skip items), push the JSX elements into a temporary array above your return block.
+jsx
+function ItemList() {
+  const fruits = ['Apple', 'Banana', 'Cherry'];
+  const listItems = [];
+
+  for (let i = 0; i < fruits.length; i++) {
+    listItems.push(<li key={i}>{fruits[i]}</li>);
+  }
+
+  return <ul>{listItems}</ul>;
+}
+Use code with caution.
+
+Key Rules to Remember
+
+• Always include a key prop. React requires a unique key attribute on the outermost element inside a loop to track updates efficiently. If your array contains objects with unique IDs (like item.id), use that instead of the array index.
+• Return a single parent wrapper. If you render multiple sibling elements per iteration without an outer tag like <li>, wrap them in <React.Fragment key={id}>...</React.Fragment>.
+If you're looping over a specific data structure, share:
+• A sample of your array or API object
+• The HTML/JSX layout you want for each item
+I can write the exact component code for your use case.

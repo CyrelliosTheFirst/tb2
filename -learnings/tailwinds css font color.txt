@@ -1,0 +1,65 @@
+tailwinds css font color
+
+
+These are results for tailwind css font color
+Search instead for tailwinds css font color
+AI Overview
+In Tailwind CSS, text color is controlled using the text-{color}-{shade} utility pattern (e.g., text-blue-600 or text-gray-900). 
+
+Tailwind CSS
+ +1
+1. Standard Color Classes
+Most colors in the default Tailwind color palette range from 50 (lightest) to 950 (darkest): 
+
+Tailwind CSS
+ +1
+Grays. slate, gray, zinc, neutral, stone (e.g., text-slate-700)
+Colors. red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose (e.g., text-emerald-500)
+Special keywords. text-black, text-white, text-transparent, text-current, and text-inherit 
+
+Tailwind CSS
+ +1
+html
+<p class="text-gray-800">Dark gray body text</p>
+<p class="text-indigo-600">Indigo accent text</p>
+Use code with caution.
+2. Opacity & Arbitrary Values
+Opacity modifiers. Append a slash and a percentage to adjust alpha transparency (e.g., text-blue-600/75 for 75% opacity). 
+
+GeeksforGeeks
+ +1
+Arbitrary colors. Wrap a custom hex, RGB, or OKLCH value in square brackets for one-off colors: 
+
+GeeksforGeeks
+html
+<p class="text-[#1da1f2]">Custom hex color</p>
+Use code with caution.
+3. Hover, Focus, and Dark Mode
+Prefix any text color utility with state or theme variants: 
+
+ReadymadeUI
+html
+<a href="#" class="text-blue-600 hover:text-blue-800 dark:text-sky-400">
+  Interactive link
+</a>
+Use code with caution.
+4. Defining Custom Colors
+In Tailwind CSS v4, define custom color variables inside an @theme block in your main CSS file: 
+
+GitHub
+css
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #243c5a;
+}
+Use code with caution.
+This automatically generates the text-brand utility class. (In Tailwind v3, custom colors are added under theme.extend.colors in tailwind.config.js). 
+
+TailwindCSS中文文档
+ +2
+Are you trying to:
+Set up dynamic colors in JavaScript/React (where template literals like text-${color}-500 fail)
+Configure custom brand colors for Tailwind v3 or v4
+Style gradient text or text selection colors
+Let me know what you're building so I can give you the exact code snippet.f

@@ -1,0 +1,52 @@
+react string containing image URL as jpg download to desktop
+
+
+
+
+
+AI Overview
+To download an image URL string as a .jpg file directly to a user's computer in React, fetch the image as a Blob, create a temporary object URL, and trigger a click on a hidden anchor (<a>) tag.
+Simply using <a href={imageUrl} download="image.jpg"> often fails for external URLs—browsers ignore the download attribute on cross-origin links and open the image in a new tab instead. Converting it to a local Blob bypasses this restriction and ensures a direct download. 
+
+Reddit
+·r/reactjs
+Complete React Example
+jsx
+import React from 'react';
+
+export default function ImageDownloader() {
+  const imageUrl = 'https://example.com';
+
+  const handleDownloadJpg = async () => {
+    try {
+      // 1. Fetch the image data
+      const response = await fetch(imageUrl);
+      if (!response.ok) throw new Error('Network response was not ok');
+      
+      // 2. Convert the response into a Blob
+      const blob = await response.blob();
+      
+      // 3. Create a temporary local URL for the Blob
+      const blobUrl = window.URL.createObjectURL(blob);
+
+      // 4. Create a hidden <a> element and trigger the download
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = 'downloaded-image.jpg'; // Forces .jpg filename
+      document.body.appendChild(link);
+      link.click();
+
+      // 5. Clean up the DOM and memory
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error('Failed to download image:', error);
+    }
+  };
+
+  return (
+    <button onClick={handleDownloadJpg}>
+      Download as JPG
+    </button>
+  );
+}

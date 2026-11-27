@@ -1,0 +1,80 @@
+js react store input from input element into variable
+
+
+
+
+
+
+AI Overview
+In React, you should use the useState hook to store an input's value in a state variable. Regular JavaScript variables (like let x = "") reset every time a component re-renders and won't update the screen when changed. 
+
+flaviocopes.com
+1. Using useState (Recommended)
+This pattern is called a controlled component. Every keystroke updates the variable immediately. 
+
+React
+ +1
+jsx
+import { useState } from 'react';
+
+function MyForm() {
+  // 1. Create the state variable
+  const [inputValue, setInputValue] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Use your variable here (e.g., send to an API)
+    console.log('Submitted value:', inputValue);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        value={inputValue} // 2. Bind the input to the variable
+        onChange={(e) => setInputValue(e.target.value)} // 3. Update variable on type
+        placeholder="Type something..."
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+Use code with caution.
+2. Using useRef (Only on Submit)
+If you do not need to track every keystroke and only want to grab the value when a user clicks a button, use the useRef hook instead. This avoids re-rendering the component while typing. 
+
+Reddit
+·r/reactjs
+jsx
+import { useRef } from 'react';
+
+function MyForm() {
+  const inputRef = useRef(null);
+
+  const handleClick = () => {
+    // Store the current input text in a regular variable when clicked
+    const currentText = inputRef.current.value;
+    console.log('Captured value:', currentText);
+  };
+
+  return (
+    <div>
+      <input type="text" ref={inputRef} placeholder="Type something..." />
+      <button onClick={handleClick}>Get Value</button>
+    </div>
+  );
+}
+Use code with caution.
+Which should you choose?
+Use useState: When you need live validation, instant search filtering, conditional button disabling, or to clear/modify the input programmatically. 
+
+Josh Comeau
+ +1
+Use useRef: For simple forms where you only care about the final value upon submission. 
+
+Reddit
+·r/reactjs
+You can read more about managing inputs in the official React <input> documentation. 
+
+React
+If you are handling multiple input fields (like a full registration form) or sending this data to an Express backend, let me know and I can show you how to manage all fields in a single state object.

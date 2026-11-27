@@ -9,6 +9,6 @@
 }
 
 .custom-input::placeholder {
-  color: #888888;
+  color: #f0f;
   opacity: 1; /* Ensures consistent color across browsers like Firefox */
 }
