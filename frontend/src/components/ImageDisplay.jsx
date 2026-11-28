@@ -4,7 +4,7 @@ const ImageDisplay = (imageSource) => {
   return (
     <img
       src={imageSource}
-      alt="Jot Image"
+      alt="pixabay"
     />
   )
 }

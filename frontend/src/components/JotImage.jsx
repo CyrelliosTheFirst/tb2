@@ -7,7 +7,7 @@ const JotImage = (imageName) => {
     }
     // console.log(`imagePath: ${imagePath}`)
     return (
-        <img src={imagePath} alt={`Dynamic image: ${imagePath}`} />
+        <img src={imagePath} alt={`pixabay: ${imagePath}`} />
     );    
 }
 

@@ -9,3 +9,40 @@ Got it to work on all 3 pages.
 
 Now considering adding a URL to create and the db so that it can store the URL it got the pic from and potentially post img with that as the src instead of downloading it.
 
+261127
+======
+add load jots and search jots to create page so you can search and see what you find in the same location
+
+add a login functionality before you can search
+
+make navbar sticky to the top of the site as you scroll down
+
+make "Jotbox" top left corner clickable... perhaps add a logo
+make it bring you to the home page
+
+login menu top right
+
+new jot just left of login menu
+
+perhaps, showcase a random jot slideshow of thumbnails in the top middle of navbar... or something else... maybe nothing in the middle.
+
+--- can start to add standard links so you can debut this page on your portfolio as one... things like, "About us", "Jobs", etc.
+------
+noticed some glitches... should clean the whole jots section and rebuild after converting the search and load to create page.
+---
+then you can check if there are errors with the dropdowns...
+also may want to figure out a way to stream line it better...
+right now just naming images by number... instead of relevance...
+should grab search term and then #.
+
+---
+may want to add a date field for showcase date that can be updated so you can control the feel when debuting for portfolio.
+
+-----
+NEW issue: when saving/updating jot 2: Violets are Blue
+http://localhost:5173/jot/6b05ea208000fd7366031425
+it doesn't trigger the toast or save event because imageUrl is not defined
+Error in updateJot controller ReferenceError: imageUrl is not defined
+    at updateJot (file:///C:/Users/nmcdo/OneDrive/Desktop/Dev/jot/backend/src/controllers/jotsController.js:51:41) -
+    
+* fixed... just added imageUrl to input

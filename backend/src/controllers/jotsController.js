@@ -45,7 +45,7 @@ export async function createJot (req, res) {
 
 export async function updateJot (req, res) {
     try {
-        const {title,content, imageName} = req.body
+        const {title,content, imageName, imageUrl} = req.body
         const updatedJot = await Jot.findByIdAndUpdate(
             req.params.id, 
             {title, content, imageName, imageUrl},

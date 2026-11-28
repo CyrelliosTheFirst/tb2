@@ -2,10 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --primary-purple: purple;
+  --primary-gold: orange;
+  --primary-black: black;
+  --primary-white: white;
+  
+}
+
+
 #jot-find {
     border:chocolate;
     border-width: 10;
-
 }
 
 .custom-input::placeholder {
