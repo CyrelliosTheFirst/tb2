@@ -194,28 +194,30 @@ const Navbar = ({ sendJotsToHome }) => {
   }
 
   return (
-    <header className="bg-base-300 border-b border-base-content/10">
-      <div className="mx-auto max-w-6xl p-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl text-primary font-mono">Jotbox</h1>
-          
-          <div className="find-section flex items-center gap-3">
-            <JotFind text={text} setText={setText}/>
-            <button className="btn btn-ghost" onClick={postQueryImages}>
-              <CpuIcon className="size-5" />
-              Load Jots
-            </button>
-          </div>
+    <nav className="sticky top-0 z-50 w-full bg-white shadow">    
+      <header className="bg-base-300 border-b border-base-content/10">
+        <div className="mx-auto max-w-6xl p-4">
+          <div className="flex items-center justify-between">
+            <h1 className="text-3xl text-primary font-mono">Jotbox</h1>
+            
+            <div className="find-section flex items-center gap-3">
+              {/* <JotFind text={text} setText={setText}/>
+              <button className="btn btn-ghost" onClick={postQueryImages}>
+                <CpuIcon className="size-5" />
+                Load Jots
+              </button> */}
+            </div>
 
-          <div className="flex items-center gap-4">          
-          <Link to={"/create"} className="btn btn-primary text-white">
-            <PlusIcon className="size-5" />
-            New Jot
-          </Link>
+            <div className="flex items-center gap-4">          
+            <Link to={"/create"} className="btn btn-primary text-white">
+              <PlusIcon className="size-5" />
+              New Jot
+            </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </nav>
   )
 }
 export default Navbar

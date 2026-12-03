@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { useState } from "react";
-import { ArrowLeftIcon, PlusIcon, TheaterIcon } from "lucide-react"
+import { ArrowLeftIcon, CpuIcon, PlusIcon, TheaterIcon } from "lucide-react"
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-hot-toast";
 
@@ -10,7 +10,12 @@ import ImageDropdown from '../components/ImageDropdown';
 import JotDropdownLocal from '../components/JotDropdownLocal';
 import JotCheckbox from '../components/JotCheckbox';
 import ImageDisplay from '../components/ImageDisplay';
-import JotDropdownURL from '../components/JotDropdownURL';
+import JotDropdownURL from '../components/JotDropdownURL_old';
+import JotFind from '../components/JotFind';
+import JotLoadImages from '../components/JotLoadImages';
+import JotClearImages from '../components/JotClearImages';
+
+import JotSelect from '../components/JotSelect';
 
 // import JotDropdown from '../components/JotDropdown_old';
 
@@ -20,16 +25,41 @@ const CreatePage = (jots) => {
   const [content, setContent] = useState("");
   const [imageName, setImageName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
-  const [imageUrl, setUrl] = useState("");
+  const [isChecked, setIsChecked] = useState(true);
+  const [imageUrl, setImageUrl] = useState("");
   const [urlList, setUrlList] = useState([]);
+  const [text, setText] = useState("");
+  const [selected, setSelected] = useState("")
+
+  const [images, setImages] = useState([]);
+  const [selectedImage, setSelectedImage] = useState(urlList[0] || "");
+
 
   async function getUrls() {
-    try {      
-      const res = await api.get("/images");
-      console.log("images: ", res.data)
-      setUrlList(res.data);
-    } catch (error) {
+    // try {      
+    //   const res = await api.get("/images");
+    //   console.log("images: ", res.data)
+    //   setUrlList(res.data);
+    //   setSelected(urlList[0]?.imageURL || "");
+    //   console.log("selected: ", selected)
+    //   setImageUrl(selected);
+    //   console.log("imageUrl: ", imageUrl)
+    // } catch (error) {
+    //   console.error("Error getting Images", error);
+    // }
+
+    try{
+      api.get("/images").then((res) => {
+        const images = res.data;
+        setImages(images);
+
+        // Automatically select the first image once loaded
+        if (images.length > 0) {
+          setSelectedImage(images[0].imageURL);
+        }
+      });
+    }
+    catch (error) {
       console.error("Error getting Images", error);
     }
   }
@@ -37,6 +67,7 @@ const CreatePage = (jots) => {
   // 2. Runs once when the component first loads
   useEffect(() => {
     getUrls()
+    
   }, []);
 
 
@@ -62,6 +93,109 @@ const CreatePage = (jots) => {
   });
   
 
+
+
+    async function getJsonData(url) {
+    try {
+      const response = await fetch(url);
+      // Check if the HTTP status is 200-299
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }      
+      const data = await response.json();
+      //console.log(data);
+
+      return data;
+    } catch (error) {
+      console.error("Failed to fetch JSON:", error);
+    }
+  }
+
+  async function downloadImage(imageUrl, filename = 'downloaded_image.jpg') {
+    try {
+      const response = await fetch(imageUrl);
+      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+      
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+
+      // Create a temporary anchor element to trigger the download
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      
+      document.body.appendChild(link);
+      link.click();
+      
+      // Clean up
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error('Download failed:', error);
+    }
+  }
+
+  async function downloadAllImagesFromQuery() {
+    try {
+      var API_KEY = '58776470-d8003a1c05f29daf9fe9edcc3';
+      var URL = "https://pixabay.com/api/?key="+API_KEY+"&q="+encodeURIComponent(text);
+      console.log(" QUERY: " + text);
+      const data = await getJsonData(URL);
+      data.hits.forEach((hit) => {
+        console.log(hit.id, hit.largeImageURL);
+        downloadImage(hit.largeImageURL);
+        console.log("image downloaded",hit.largeImageURL)
+      })
+    } catch(error) {
+      console.error("Failed to loop through JSON: ", error)
+    }
+  }
+
+  async function postQueryImages() {
+    try {
+      var API_KEY = '58776470-d8003a1c05f29daf9fe9edcc3';
+      var URL = "https://pixabay.com/api/?key="+API_KEY+"&q="+encodeURIComponent(text);
+      console.log(" QUERY: " + text);
+      const data = await getJsonData(URL);
+      data.hits.forEach((hit) => {
+        console.log(hit.id, hit.largeImageURL);
+        //downloadImage(hit.largeImageURL);
+        postQueryImage(hit.largeImageURL);
+        console.log("image posted", hit.largeImageURL)        
+      })
+      //navigate("/create");
+      window.location.reload();
+    } catch(error) {
+      console.error("Failed to loop through JSON: ", error)
+    }
+  }
+
+  async function postQueryImage(imageUrl) {
+    try {
+      console.log("imageUrl", imageUrl)
+      await api.post("/images", 
+        { 
+          imageURL: imageUrl
+        }
+      );
+    } catch (error) {
+      console.error("Error creating Image", error);
+    }
+  }
+
+  async function deleteImages() {
+    try {
+      await api.delete("/images/");
+      console.log("All images deleted");
+      toast.success("All images deleted successfully");
+      window.location.reload();
+    } catch (error) {
+      console.error("Error deleting Images", error);
+      toast.error("Failed to delete images");
+    }
+  }
+
+
   const navigate = useNavigate();  
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -78,8 +212,8 @@ const CreatePage = (jots) => {
         // newJot
         title,
         content,
-        imageName,
-        imageUrl
+        imageName: imageName,
+        imageUrl: selectedImage || imageUrl
 
       });
       toast.success("Jot created successfully");
@@ -124,10 +258,12 @@ const CreatePage = (jots) => {
           <ArrowLeftIcon className="size-5" />
           Back to Box
         </Link>
-        
+      
+
+
         <div className="card bg-base-100">
           <div className="card-body">
-            <div className="mb-4 text-3xl font-bold text-center">Create New Jot</div>
+            <div className="mb-4 text-3xl font-bold text-center">Create New Jot</div>            
             <form onSubmit={handleSubmit}>
               <div className="form-control mb-4">
                 <span className="label-text text-2xl text-center">Title</span>
@@ -153,8 +289,8 @@ const CreatePage = (jots) => {
               <div className="form-control mb-4 gap-1">                
                 <span className="label-text text-2xl text-center">Image</span>
 
-                <div className="textarea textarea-bordered rounded-lg">                  
-                  
+
+                <div className="textarea textarea-bordered rounded-lg">
                   <div className="form-control mb-4 gap-1 text-center">
                     <div>
                       <JotCheckbox
@@ -165,39 +301,46 @@ const CreatePage = (jots) => {
                       />  
                       <input 
                         className="input input-bordered w-full"
-                        onChange={(e) => setUrl(e.target.value)}
+                        onChange={(e) => setImageUrl(e.target.value)}
                       />
                     </div>
 
-
+                    <div className="flex items-center justify-center gap-3">
+                      <JotLoadImages text={text} setText={setText} postQueryImages={postQueryImages}/>
+                      <JotClearImages text={text} setText={setText} deleteImages={deleteImages}/>
+                    </div>
 
                     <div className="flex items-center justify-center gap-1">
                       <span className="">Preferred Jot Images:</span>
-                      <span className="">
-                        <select
-                          className="text-right text-lg select-bordered border-2 rounded-lg"
-                          value={imageUrl}
-                          onChange={(e) => setUrl(e.target.value)}>
-                          {urlList.map((image, index) => (               
-                            <JotDropdownURL
-                            key={image._id}
-                            image={image}
-                            index={index}
-                            />
-                          ))}
-                        </select>
-                      </span> 
+                      <span className="">                        
+                        {/* <JotDropdownURL 
+                          urlList={urlList} 
+                          selectedImage={selectedImage} 
+                          setSelectedImage={setSelectedImage}/>
+                      </span> */}
+                        <JotSelect images={images} selectedImage={selectedImage} setSelectedImage={setSelectedImage}/> 
+                      </span>
+                      {/* {selectedImage && (
+                        <img src={selectedImage} alt="Selected preview" width="300" />
+                      )} */}
                     </div>
                     
-                    <div className="image-parent flex items-center justify-center gap-1">
+                    {/* <div className="image-parent flex items-center justify-center gap-1">
                       <div>Local:</div>                      
-                    <JotDropdownLocal imageName={imageName} setImageName={setImageName}/>                    
+                    <JotDropdownLocal imageName={imageName} setImageName={setImageName}/>
                     <div className="image-count-child">
                          {!imageName ? <p>of 0</p> : <p>{"of "+ fileCount}</p>}                      
                     </div>
+                    </div> */}
+                    <div
+                      className="bg-base-100 hover:shadow-lg transition-all duration-200
+                        border-b-4 border-solid border-[#ffd001]">
+                      {selectedImage && (
+                        <img src={selectedImage} alt="pivax"/>)}
+                      {/* {ImageDisplay(imageUrl)} */}
                     </div>
 
-                    <div>{isChecked ?
+                    {/* <div>{isChecked ?
                       <div
                         className="bg-base-100 hover:shadow-lg transition-all duration-200
                           border-b-4 border-solid border-[#ffd001]">                                              
@@ -208,7 +351,7 @@ const CreatePage = (jots) => {
                           border-b-4 border-solid border-[#ffd001]">
                         {imageName && JotImage(imageName)}
                       </div>}
-                    </div>
+                    </div> */}
 
                   </div>
                 </div>                
@@ -221,7 +364,7 @@ const CreatePage = (jots) => {
                     { loading ? "Creating..." : "Create Jot" }
                   </button>
                 </div>
-              </div>              
+              </div>
               </div>
 
             </form>            

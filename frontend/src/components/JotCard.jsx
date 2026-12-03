@@ -9,7 +9,7 @@ import JotImage from './JotImage';
 import ImageDisplay from './ImageDisplay';
 
 
-const JotCard = ({ key, jot, setJots }) => {
+const JotCard = ({key, jot, setJots }) => {
     const handleDelete = async (e, id) => {
         e.preventDefault(); // get rid of navigation behavior
         

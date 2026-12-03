@@ -67,3 +67,13 @@ export async function deleteImage (req, res) {
         res.status(500).json({ message: "Internal server error" })        
     }
 }
+
+export async function deleteAllImages (req, res) {
+    try {
+        await Image.deleteMany({})
+        res.status(200).json({message:"All images deleted successfully"})        
+    } catch (error) {
+        console.error("Error in deleteAllImages controller", error)
+        res.status(500).json({ message: "Internal server error" })        
+    }
+} 
