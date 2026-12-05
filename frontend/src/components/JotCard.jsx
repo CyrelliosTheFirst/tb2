@@ -9,7 +9,7 @@ import JotImage from './JotImage';
 import ImageDisplay from './ImageDisplay';
 
 
-const JotCard = ({key, jot, setJots }) => {
+const JotCard = ({jot, setJots }) => {
     const handleDelete = async (e, id) => {
         e.preventDefault(); // get rid of navigation behavior
         
@@ -38,7 +38,7 @@ const JotCard = ({key, jot, setJots }) => {
                             border-[#ffd001]">
                         {jot.imageName ?
                         jot.imageName && JotImage(jot.imageName) :
-                        ImageDisplay(jot.imageUrl)}</div>
+                        <ImageDisplay imageSource={jot.imageUrl}/>}</div>
                 </div>                
                 <div className="card-actions mt-auto flex flex-wrap content-end text-center justify-between">
                     <span className="text-sm text-base-content/60">{ formatDate(new Date(jot.createdAt)) }</span>

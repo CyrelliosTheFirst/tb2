@@ -16,29 +16,27 @@ const JotDetailPage = () => {
   const [saving, setSaving ] = useState(false);
   const [imageName, setImageName ] = useState(false);
 
-  const navigate = useNavigate();
-  
+  const navigate = useNavigate();  
   const {id} = useParams();
-
-  console.log({id});
+  // console.log({id});
 
   useEffect(() => {
-    const fetchJot = async() => {
-      try {
-        const res = await api.get(`/jots/${id}`);
-        setJot(res.data);        
-      } catch (error) {
-        console.log("Error fetching jot:", error);
-        toast.error("Failed to fetch the jot");
-      } finally {
-        setLoading(false);
-      }
-    }  
-
     fetchJot();
   }, [id]);
 
-  console.log({jot});
+  async function fetchJot(){
+    try {
+      const res = await api.get(`/jots/${id}`);
+      setJot(res.data);        
+    } catch (error) {
+      console.log("Error fetching jot:", error);
+      toast.error("Failed to fetch the jot");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // console.log({jot});
 
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this jot?")) return;
@@ -137,13 +135,14 @@ const JotDetailPage = () => {
                   value={jot.imageName}
                   onChange={(e) => setJot({...jot, imageName: e.target.value })}
                 />                
-              </div>                                
-                <div
-                  className="bg-base-100 hover:shadow-lg transition-all duration-200
-                    border-b-4 border-solid border-[#ffd001]">
-                      {jot.imageName ?
-                        jot.imageName && JotImage(jot.imageName) :
-                        ImageDisplay(jot.imageUrl)}</div>
+              </div>
+              
+              
+              <div className="text-center bg-base-100 hover:shadow-lg transition-all duration-200
+                  border-b-4 border-solid border-[#ffd001]">
+                {jot.imageName ?
+                jot.imageName && JotImage(jot.imageName) :
+                <ImageDisplay imageSource={jot.imageUrl}/>}</div>
               </div>
               
               <div className="card-actions justify-end self-center">

@@ -14,7 +14,7 @@ const CreatePage = (jots) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [imageName, setImageName] = useState(""); // This state is for the selected image name from the dropdown
-  const [imageUrl, setImageUrl] = useState("");
+  const [imagePath, setimagePath] = useState("");
   const [urlList, setUrlList] = useState([]);
   const [loading, setLoading] = useState(false);
   const [isChecked, setIsChecked] = useState(false);  // JotCheckbox state for URL input
@@ -83,9 +83,9 @@ const CreatePage = (jots) => {
     }
   }
 
-  async function downloadImage(imageUrl, filename = 'downloaded_image.jpg') {
+  async function downloadImage(imagePath, filename = 'downloaded_image.jpg') {
     try {
-      const response = await fetch(imageUrl);
+      const response = await fetch(imagePath);
       if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
       
       const blob = await response.blob();
@@ -148,12 +148,12 @@ const CreatePage = (jots) => {
     }
   }
 
-  async function postQueryImage(imageUrl) {
+  async function postQueryImage(imagePath) {
     try {
-      console.log("imageUrl", imageUrl)
+      console.log("imagePath", imagePath)
       await api.post("/images", 
         { 
-          imageUrl: imageUrl
+          imageUrl: imagePath
         }
       );
     } catch (error) {
@@ -207,7 +207,7 @@ const CreatePage = (jots) => {
         title,
         content,
         imageName: imageName,
-        imageUrl: selectedImage || imageUrl
+        imageUrl: selectedImage || imagePath
 
       });
       toast.success("Jot created successfully");
