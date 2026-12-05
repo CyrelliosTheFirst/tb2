@@ -1,14 +1,31 @@
 import Image from '../models/Image.js';
 
 export async function getAllImages (req, res) {
+    var count = 0
     try {
-        const images = await Image.find().sort({ createAt: -1}); //newest first        
+        const images = await Image.find().sort({ createAt: -1}); //newest first
+        console.log("initial images:", images.length)              
         res.status(200).json(images);
     } catch (error) {
         console.error("Error in getAllImages controller", error)
         res.status(500).json({ message: "Internal server error" })
     }    
 }
+// export async function getAllImages (req, res) {
+//     try {
+//         const images = await Image.find().sort({ createAt: -1}); //newest first
+//         console.log("initial images:", images.length)
+//         const all = await Promise.all(images.map(async (image) => {
+//             return await Image.findById(image._id)
+//         }))
+        
+//         console.log("all images:", all.length)
+//         res.status(200).json(all);
+//     } catch (error) {
+//         console.error("Error in getAllImages controller", error)
+//         res.status(500).json({ message: "Internal server error" })
+//     }    
+// }
 
 export async function getImageById (req, res) {
     try {
@@ -23,11 +40,11 @@ export async function getImageById (req, res) {
 
 export async function createImage (req, res) {
     try {
-        const { imageURL } = req.body
-        if (!imageURL.trim()) {
-            return res.status(400).json({message: "imageURL is required"});
+        const { imageUrl } = req.body
+        if (!imageUrl.trim()) {
+            return res.status(400).json({message: "imageUrl is required"});
         }
-        const newImage = new Image({imageURL})
+        const newImage = new Image({imageUrl})
         
         await newImage.save()
         res.status(201).json({message:"Image created successfully"})
@@ -39,10 +56,10 @@ export async function createImage (req, res) {
 
 export async function updateImage (req, res) {
     try {
-        const { imageURL}  = req.body
+        const { imageUrl}  = req.body
         const updatedImage = await Image.findByIdAndUpdate(
             req.params.id, 
-            { imageURL },
+            { imageUrl },
             {
                 new: true
             })

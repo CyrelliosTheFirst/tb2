@@ -7,7 +7,7 @@ const JotClearImages = ({text, setText, deleteImages}) => {
     <div className="find-section flex items-center justify-center gap-3 ">        
         <button className="btn btn-ghost" onClick={deleteImages} type="button">
             <BanIcon className="size-5" />
-            Clear Jot Images
+            Clear
         </button>
     </div>
   )

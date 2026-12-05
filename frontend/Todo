@@ -57,3 +57,11 @@ Error in updateJot controller ReferenceError: imageUrl is not defined
 While trying to do so, uncovered a strange bug with the drop down - some images weren't loading, and when you hit 18 it resets to 12...
 
 --- need to add imageName to images API
+
+======
+261203
+------
+Need to add login top right navbar, to unlock search image database feature
+Should add links from a polished site to nav bar
+
+======
