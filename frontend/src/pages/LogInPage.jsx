@@ -1,4 +1,4 @@
-import { ArrowLeftIcon } from 'lucide-react'
+import { ArrowLeftIcon, KeyIcon } from 'lucide-react'
 import React from 'react'
 import { Link } from 'react-router'
 
@@ -9,7 +9,7 @@ const LogInPage = (setIsLoggedIn) => {
           <ArrowLeftIcon className="size-5" />
           Back to Box
         </Link> 
-        <form className="flex flex-col text-center gap-3 mt-4 w-96">
+        <form className="flex flex-col text-center gap-3 mt-4 m-8">
             Username
             <input className="input input-bordered text-center"
                 type="text">
@@ -22,6 +22,12 @@ const LogInPage = (setIsLoggedIn) => {
                 Log In
             </button>
         </form>
+        <div className="flex justify-center mt-20">            
+            <Link to={"/register"} className="btn btn-accent mb-6">
+                <KeyIcon className="size-5" />
+                Register
+            </Link> 
+        </div>
     </div>    
   )
 }

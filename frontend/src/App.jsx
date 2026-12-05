@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage'
 import CreatePage from './pages/CreatePage'
 import JotDetailPage from './pages/JotDetailPage'
 import LogInPage from './pages/LogInPage'
+import RegisterPage from './pages/RegisterPage'
 
 const App = () => {
   return (    
@@ -17,6 +18,8 @@ const App = () => {
           <Route path="/create" element={<CreatePage />} />
           <Route path="jot/:id" element={<JotDetailPage />} />
           <Route path="/login" element={<LogInPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+
         </Routes>
       </div>
     </div>    
