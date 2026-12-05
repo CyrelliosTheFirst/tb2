@@ -5,8 +5,6 @@ import path from "path";
 
 import jotsRoutes from "./routes/jotsRoutes.js";
 import imagesRoutes from "./routes/imagesRoutes.js";
-import authRoutes from "./routes/authRoutes.js";
-
 
 import { connectDB } from "./config/db.js";
 import rateLimiter from "./middleware/rateLimiter.js";
@@ -35,7 +33,6 @@ if (process.env.NODE_ENV !== "production") {
 
 
 app.use(express.json()); // this middleware will parse JSON bodies
-// app.use(cookieParser);
 app.use(rateLimiter);
 
 
@@ -48,7 +45,6 @@ app.use(rateLimiter);
 
 app.use("/api/jots", jotsRoutes)
 app.use("/api/images", imagesRoutes)
-app.use("/api/auth", authRoutes)
 
 if (process.env.NODE_ENV === "production") {
     app.use(express.static(path.join(__dirname, "../frontend/dist")))
