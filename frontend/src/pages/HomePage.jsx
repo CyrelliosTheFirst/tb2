@@ -18,7 +18,6 @@ const HomePage = () => {
     const fetchJots = async () => {
       try {
         const res = await api.get("/jots");        
-        console.log(res.data);
         setJots(res.data);
         setRateLimited(false);
       } catch (error) {
