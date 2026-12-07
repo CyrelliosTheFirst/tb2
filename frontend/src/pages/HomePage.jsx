@@ -9,6 +9,8 @@ import RateLimitedUI from '../components/RateLimitedUI';
 import JotCard from '../components/JotCard';
 import JotsNotFound from '../components/JotsNotFound';
 
+import { AuthProvider } from '../context/AuthContext';
+
 const HomePage = () => {
   const [isRateLimited, setRateLimited] = useState(true);
   const [jots, setJots] = useState([]);
@@ -35,8 +37,10 @@ const HomePage = () => {
   },[])
 
   return (    
-    <div className="min-h-screen">      
-      <Navbar/>
+    <div className="min-h-screen">
+      <AuthProvider>
+        <Navbar/>
+      </AuthProvider>   
       {isRateLimited && <RateLimitedUI />}
       <div className="max-w-7xl mx-auto p-4 mt-6">
         {loading && <div className="text-center text-primary py-10">Loading jots...</div>}        

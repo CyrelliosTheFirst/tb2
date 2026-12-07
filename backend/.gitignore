@@ -1,0 +1,6 @@
+# Ignore all .env files (including .env.local, .env.development, etc.)
+.env
+.env*
+
+# Optional: Keep a safe template file tracked for collaborators
+!.env.example
